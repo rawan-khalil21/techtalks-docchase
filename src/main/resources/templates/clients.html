@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>DocChase - Clients & Templates</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-top: 30px; }
+        h2:first-child { margin-top: 0; }
+        .form-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .form-row input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; flex: 1; min-width: 180px; }
+        .btn-add { background-color: #27ae60; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-add:hover { background-color: #219150; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        th, td { padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; }
+        th { background-color: #34495e; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Clients Management</h2>
+    <form class="form-row" method="post" action="/clients/add">
+        <input type="text" name="name" placeholder="Client Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <button type="submit" class="btn-add">+ Add Client</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="client : ${clients}">
+                <td th:text="${client.id}"></td>
+                <td th:text="${client.name}"></td>
+                <td th:text="${client.email}"></td>
+                <td th:text="${client.phone}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Request Templates</h2>
+    <form class="form-row" method="post" action="/clients/templates/add">
+        <input type="text" name="title" placeholder="Template Title (e.g. Company Setup)" required>
+        <input type="text" name="docs" placeholder="Required Documents (comma separated)" required>
+        <button type="submit" class="btn-add">+ Add Template</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Template Title</th>
+                <th>Required Documents</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="tpl : ${templates}">
+                <td th:text="${tpl.id}"></td>
+                <td th:text="${tpl.title}"></td>
+                <td th:text="${tpl.docs}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
