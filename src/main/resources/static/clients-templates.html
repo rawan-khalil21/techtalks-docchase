@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1E34">
+<title>Clients & Templates | DocChase</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0B1E34;
+    --gold: #D5AD58;
+    --bg: #F5F7FA;
+    --white: #FFFFFF;
+    --text: #192B40;
+    --muted: #7C8998;
+    --border: #E5EAF0;
+    --green: #21865B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Header */
+
+.header {
+    background: var(--navy);
+    color: white;
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-label {
+    font-size: 12px;
+    color: #D4DCE5;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Main content */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 38px auto;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #193B5B;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-light {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--navy);
+}
+
+.btn-light:hover {
+    border-color: var(--gold);
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+/* Main panel */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    gap: 30px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 18px 3px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+}
+
+.panel-content {
+    padding: 23px;
+}
+
+/* Toolbar */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    width: 280px;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-box:focus,
+.field:focus {
+    border-color: var(--gold);
+}
+
+/* Clients table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #F8F9FB;
+    color: var(--muted);
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.client-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #F3EBD9;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.client-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.client-email {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #E8F5EE;
+    color: var(--green);
+}
+
+.status.pending {
+    background: #FFF5DF;
+    color: #A97820;
+}
+
+/* Templates */
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.template-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+    transition: .2s;
+}
+
+.template-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.template-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #F5EFDF;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.template-card h3 {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.template-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 38px;
+}
+
+.template-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.template-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+/* Empty state */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Modal */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 15, 27, .58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 10;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 25px;
+    border-radius: 13px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--muted);
+}
+
+.field-group {
+    margin-bottom: 16px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px;
+    outline: none;
+    font-size: 12px;
+}
+
+textarea.field {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+/* Notification */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: white;
+    padding: 13px 19px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+}
+
+.toast.show {
+    display: block;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .template-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile design */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    .header {
+        min-height: 60px;
+        padding: 0 15px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    .avatar {
+        width: 33px;
+        height: 33px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+        margin: 20px auto 28px;
+    }
+
+    .breadcrumb {
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .page-heading {
+        margin-bottom: 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+        line-height: 1.55;
+        max-width: 340px;
+    }
+
+    .panel {
+        border-radius: 10px;
+    }
+
+    .tabs {
+        gap: 18px;
+        padding: 0 13px;
+        overflow-x: auto;
+    }
+
+    .tab {
+        padding: 15px 2px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .panel-content {
+        padding: 13px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .search-box {
+        width: 100%;
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .toolbar .btn {
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    /* Client cards on mobile */
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    table {
+        display: block;
+        min-width: 0;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 10px;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #FFFFFF;
+    }
+
+    tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 11px;
+    }
+
+    tbody td::before {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .45px;
+        text-transform: uppercase;
+    }
+
+    tbody td:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+
+    tbody td:nth-child(1)::before { content: "Client"; }
+    tbody td:nth-child(2)::before { content: "Company"; }
+    tbody td:nth-child(3)::before { content: "Status"; }
+    tbody td:nth-child(4)::before { content: "Documents"; }
+    tbody td:nth-child(5)::before { content: "Action"; }
+
+    .client-info {
+        gap: 9px;
+    }
+
+    .client-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .client-name {
+        font-size: 11px;
+    }
+
+    .client-email {
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .status {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    .template-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .template-card {
+        padding: 15px;
+    }
+
+    .template-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        margin-bottom: 11px;
+    }
+
+    .template-card h3 {
+        font-size: 12px;
+    }
+
+    .template-card p {
+        font-size: 10px;
+        min-height: 0;
+    }
+
+    .template-meta {
+        font-size: 9px;
+        margin-top: 12px;
+        padding-top: 11px;
+    }
+
+    .template-actions {
+        flex-wrap: wrap;
+        margin-top: 13px;
+    }
+
+    .template-actions .btn {
+        flex: 1;
+    }
+
+    .modal {
+        padding: 19px;
+        max-height: 86vh;
+    }
+
+    .modal-header {
+        margin-bottom: 17px;
+    }
+
+    .modal-header h2 {
+        font-size: 16px;
+    }
+
+    .field {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 350px) {
+    .header-label {
+        display: none;
+    }
+
+    .container {
+        width: calc(100% - 22px);
+    }
+
+    .tabs {
+        gap: 13px;
+    }
+
+    tbody tr {
+        padding: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Doc<span>Chase</span></div>
+
+    <div class="header-right">
+        <span class="header-label">Accountant Workspace</span>
+        <div class="avatar">AH</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">Workspace / Clients & Templates</div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Clients & Templates</h1>
+            <p>Manage your clients and organize document request templates.</p>
+        </div>
+    </div>
+
+    <section class="panel">
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('clients', this)">
+                Clients
+            </button>
+
+            <button class="tab" onclick="switchTab('templates', this)">
+                Request Templates
+            </button>
+        </div>
+
+        <!-- Clients Section -->
+
+        <div class="panel-content" id="clientsPanel">
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    class="search-box"
+                    id="clientSearch"
+                    placeholder="Search clients..."
+                    oninput="searchClients()"
+                >
+
+                <button class="btn btn-primary" onclick="openModal('clientModal')">
+                    + Add Client
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Documents</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientRows">
+
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">JD</div>
+                                    <div>
+                                        <div class="client-name">John Davis</div>
+                                        <div class="client-email">john@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Davis Trading</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>8 files</td>
+                            <td><button class="btn btn-light btn-small" onclick="notify('Client details preview')">View</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">SM</div>
+                                    <div>
+                                        <div class="client-name">Sarah Miller</div>
+                                        <div class="client-email">sarah@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Miller Studio</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>5 files</td>
+                            <td><button class="btn btn-light btn-small" onclick="notify('Client details preview')">View</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">RB</div>
+                                    <div>
+                                        <div class="client-name">Robert Brown</div>
+                                        <div class="client-email">robert@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Brown Consulting</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>3 files</td>
+                            <td><button class="btn btn-light btn-small" onclick="notify('Client details preview')">View</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">EW</div>
+                                    <div>
+                                        <div class="client-name">Emily Wilson</div>
+                                        <div class="client-email">emily@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Wilson Design</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>12 files</td>
+                            <td><button class="btn btn-light btn-small" onclick="notify('Client details preview')">View</button></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+
+        <div class="panel-content" id="templatesPanel" style="display:none">
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    class="search-box"
+                    id="templateSearch"
+                    placeholder="Search templates..."
+                    oninput="searchTemplates()"
+                >
+
+                <button class="btn btn-primary" onclick="openModal('templateModal')">
+                    + Create Template
+                </button>
+            </div>
+
+            <div class="template-grid" id="templateGrid">
+
+                <article class="template-card">
+                    <div class="template-icon">▤</div>
+                    <h3>Monthly Accounting</h3>
+                    <p>Standard monthly financial documents and statements.</p>
+
+                    <div class="template-meta">
+                        <span>5 Documents</span>
+                        <span>Monthly</span>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-light btn-small" onclick="notify('Template preview')">Preview</button>
+                        <button class="btn btn-primary btn-small" onclick="notify('Template selected')">Use Template</button>
+                    </div>
+                </article>
+
+                <article class="template-card">
+                    <div class="template-icon">▣</div>
+                    <h3>Tax Preparation</h3>
+                    <p>Documents required for annual tax preparation.</p>
+
+                    <div class="template-meta">
+                        <span>6 Documents</span>
+                        <span>Yearly</span>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-light btn-small" onclick="notify('Template preview')">Preview</button>
+                        <button class="btn btn-primary btn-small" onclick="notify('Template selected')">Use Template</button>
+                    </div>
+                </article>
+
+                <article class="template-card">
+                    <div class="template-icon">▧</div>
+                    <h3>Business Registration</h3>
+                    <p>Essential documents for new business registration.</p>
+
+                    <div class="template-meta">
+                        <span>4 Documents</span>
+                        <span>One-time</span>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-light btn-small" onclick="notify('Template preview')">Preview</button>
+                        <button class="btn btn-primary btn-small" onclick="notify('Template selected')">Use Template</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<!-- Add Client Modal -->
+
+<div class="modal-overlay" id="clientModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Add New Client</h2>
+            <button class="close" onclick="closeModal('clientModal')">&times;</button>
+        </div>
+
+        <form id="clientForm">
+
+            <div class="field-group">
+                <label for="clientName">Full Name</label>
+                <input class="field" id="clientName" required placeholder="Enter client name">
+            </div>
+
+            <div class="field-group">
+                <label for="clientEmail">Email Address</label>
+                <input class="field" id="clientEmail" type="email" required placeholder="Enter email address">
+            </div>
+
+            <div class="field-group">
+                <label for="clientCompany">Company Name</label>
+                <input class="field" id="clientCompany" required placeholder="Enter company name">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" onclick="closeModal('clientModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Client</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Create Template Modal -->
+
+<div class="modal-overlay" id="templateModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Create Request Template</h2>
+            <button class="close" onclick="closeModal('templateModal')">&times;</button>
+        </div>
+
+        <form id="templateForm">
+
+            <div class="field-group">
+                <label for="templateName">Template Name</label>
+                <input class="field" id="templateName" required placeholder="Enter template name">
+            </div>
+
+            <div class="field-group">
+                <label for="templateDescription">Description</label>
+                <textarea class="field" id="templateDescription" required placeholder="Describe this template"></textarea>
+            </div>
+
+            <div class="field-group">
+                <label for="templateFrequency">Frequency</label>
+                <select class="field" id="templateFrequency">
+                    <option>Monthly</option>
+                    <option>Quarterly</option>
+                    <option>Yearly</option>
+                    <option>One-time</option>
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" onclick="closeModal('templateModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Template</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function switchTab(tab, button) {
+    document.getElementById('clientsPanel').style.display =
+        tab === 'clients' ? 'block' : 'none';
+
+    document.getElementById('templatesPanel').style.display =
+        tab === 'templates' ? 'block' : 'none';
+
+    document.querySelectorAll('.tab').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+}
+
+function notify(message) {
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+/* Add Client */
+
+document.getElementById('clientForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('clientName').value.trim();
+    const email = document.getElementById('clientEmail').value.trim();
+    const company = document.getElementById('clientCompany').value.trim();
+
+    const initials = name.split(' ')
+        .map(word => word[0])
+        .join('')
+        .substring(0, 2)
+        .toUpperCase();
+
+    const row = document.createElement('tr');
+
+    const clientCell = document.createElement('td');
+    const info = document.createElement('div');
+    info.className = 'client-info';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'client-avatar';
+    avatar.textContent = initials;
+
+    const details = document.createElement('div');
+
+    const clientName = document.createElement('div');
+    clientName.className = 'client-name';
+    clientName.textContent = name;
+
+    const clientEmail = document.createElement('div');
+    clientEmail.className = 'client-email';
+    clientEmail.textContent = email;
+
+    details.append(clientName, clientEmail);
+    info.append(avatar, details);
+    clientCell.append(info);
+
+    const companyCell = document.createElement('td');
+    companyCell.textContent = company;
+
+    const statusCell = document.createElement('td');
+    statusCell.innerHTML = '<span class="status active">Active</span>';
+
+    const documentsCell = document.createElement('td');
+    documentsCell.textContent = '0 files';
+
+    const actionCell = document.createElement('td');
+    const viewButton = document.createElement('button');
+    viewButton.className = 'btn btn-light btn-small';
+    viewButton.textContent = 'View';
+    viewButton.onclick = () => notify('Client details preview');
+
+    actionCell.append(viewButton);
+
+    row.append(
+        clientCell,
+        companyCell,
+        statusCell,
+        documentsCell,
+        actionCell
+    );
+
+    document.getElementById('clientRows').appendChild(row);
+
+    this.reset();
+    closeModal('clientModal');
+    notify('Client added successfully');
+});
+
+/* Create Template */
+
+document.getElementById('templateForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('templateName').value.trim();
+    const description = document.getElementById('templateDescription').value.trim();
+    const frequency = document.getElementById('templateFrequency').value;
+
+    const card = document.createElement('article');
+    card.className = 'template-card';
+
+    const icon = document.createElement('div');
+    icon.className = 'template-icon';
+    icon.textContent = '▤';
+
+    const heading = document.createElement('h3');
+    heading.textContent = name;
+
+    const paragraph = document.createElement('p');
+    paragraph.textContent = description;
+
+    const meta = document.createElement('div');
+    meta.className = 'template-meta';
+
+    const documents = document.createElement('span');
+    documents.textContent = '0 Documents';
+
+    const frequencyLabel = document.createElement('span');
+    frequencyLabel.textContent = frequency;
+
+    meta.append(documents, frequencyLabel);
+
+    const actions = document.createElement('div');
+    actions.className = 'template-actions';
+
+    const preview = document.createElement('button');
+    preview.className = 'btn btn-light btn-small';
+    preview.textContent = 'Preview';
+    preview.onclick = () => notify('Template preview');
+
+    const use = document.createElement('button');
+    use.className = 'btn btn-primary btn-small';
+    use.textContent = 'Use Template';
+    use.onclick = () => notify('Template selected');
+
+    actions.append(preview, use);
+
+    card.append(icon, heading, paragraph, meta, actions);
+
+    document.getElementById('templateGrid').appendChild(card);
+
+    this.reset();
+    closeModal('templateModal');
+    notify('Template created successfully');
+});
+
+/* Search Clients */
+
+function searchClients() {
+    const query = document.getElementById('clientSearch').value.toLowerCase();
+
+    document.querySelectorAll('#clientRows tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(query)
+            ? ''
+            : 'none';
+    });
+}
+
+/* Search Templates */
+
+function searchTemplates() {
+    const query = document.getElementById('templateSearch').value.toLowerCase();
+
+    document.querySelectorAll('.template-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(query)
+            ? ''
+            : 'none';
+    });
+}
+
+/* Close modal when clicking outside */
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            overlay.classList.remove('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
