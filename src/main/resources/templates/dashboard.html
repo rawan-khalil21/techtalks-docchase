@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DocChase - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">DocChase</a>
+        <div class="navbar-nav">
+            <a class="nav-link active" href="/dashboard">Dashboard</a>
+            <a class="nav-link" href="/clients">Clients & Templates</a>
+            <a class="nav-link" href="/review">Review Documents</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Accountant Dashboard</h2>
+        <a href="/clients" class="btn btn-primary">+ New Document Request</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Clients</h6>
+                    <h3 class="fw-bold text-primary" th:text="${totalClients}">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Active Requests</h6>
+                    <h3 class="fw-bold text-dark" th:text="${activeRequests}">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Pending Uploads</h6>
+                    <h3 class="fw-bold text-warning" th:text="${pendingUploads}">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Ready for Review</h6>
+                    <h3 class="fw-bold text-success" th:text="${readyForReview}">0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">Recent Document Requests</div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Client Name</th>
+                        <th>Template</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req : ${recentRequests}">
+                        <td th:text="${req.id}"></td>
+                        <td th:text="${req.clientName}"></td>
+                        <td th:text="${req.template}"></td>
+                        <td th:text="${req.dueDate}"></td>
+                        <td>
+                            <span class="badge bg-info text-dark" th:text="${req.status}"></span>
+                        </td>
+                        <td>
+                            <a href="/review" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
