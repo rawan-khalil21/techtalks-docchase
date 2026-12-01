@@ -17,4 +17,11 @@ public class Client {
     private String name;
     private String email;
     private String phone;
+
+    public void setPhone(String phone) {
+        if (phone == null || !phone.matches("^\\+?[0-9]{7,15}$")) {
+            throw new IllegalArgumentException("Phone number must contain digits only (7 to 15 digits)");
+        }
+        this.phone = phone;
+    }
 }
