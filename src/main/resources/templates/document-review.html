@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1E34">
+<title>Document Review | DocChase</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#0B1E34;
+  --gold:#D5AD58;
+  --bg:#F5F7FA;
+  --white:#fff;
+  --text:#172B42;
+  --muted:#7B8795;
+  --border:#E7EBF0;
+  --green:#21845A;
+  --red:#C94D4D;
+  --orange:#B77A20;
+  --blue:#2563EB;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,textarea {font:inherit}
+
+.topbar {
+  min-height:76px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:800;
+}
+
+.brand span {color:var(--gold)}
+
+.top-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--gold);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.account-name {font-size:13px;font-weight:600}
+
+.container {
+  max-width:1250px;
+  margin:35px auto;
+  padding:0 25px;
+}
+
+.back-link {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+.back-link:hover {color:var(--gold)}
+
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin:25px 0;
+}
+
+h1 {
+  color:var(--navy);
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.status {
+  background:#FFF4DD;
+  color:var(--orange);
+  border-radius:20px;
+  padding:9px 15px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.client-card,.panel {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  box-shadow:0 3px 12px rgba(11,30,52,.035);
+}
+
+.client-card {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:22px;
+}
+
+.client-info h3 {
+  margin:0 0 8px;
+  font-size:16px;
+  color:var(--navy);
+}
+
+.client-meta {
+  color:var(--muted);
+  font-size:12px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.section-title {
+  font-size:15px;
+  font-weight:700;
+  color:var(--navy);
+  margin:0 0 17px;
+}
+
+.review-layout {
+  display:grid;
+  grid-template-columns:350px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+
+.file-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.file-item {
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.file-item:hover,.file-item.active {
+  border-color:var(--gold);
+  background:#FFFCF5;
+}
+
+.file-icon {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border-radius:9px;
+  background:#FFF0EE;
+  color:#C94D4D;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+}
+
+.file-details {flex:1;min-width:0}
+
+.file-name {
+  font-size:12px;
+  font-weight:700;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+
+.file-size {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.pending,.accepted,.rejected,.resubmit_requested {
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.pending {color:var(--orange);background:#FFF4DD}
+.accepted {color:var(--green);background:#E8F6EF}
+.rejected {color:var(--red);background:#FCECEC}
+.resubmit_requested {color:var(--blue);background:#EFF6FF}
+
+.preview-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.preview-label {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.toolbar-actions {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.tool-btn {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  min-width:34px;
+  height:32px;
+  cursor:pointer;
+  color:var(--navy);
+  font-weight:700;
+}
+
+.tool-btn:hover {border-color:var(--gold)}
+
+.zoom-value {
+  font-size:11px;
+  color:var(--muted);
+  min-width:38px;
+  text-align:center;
+}
+
+.preview-area {
+  background:#E9EDF2;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:25px 15px;
+  overflow:auto;
+  min-height:460px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.paper {
+  width:100%;
+  max-width:490px;
+  min-width:300px;
+  min-height:520px;
+  background:white;
+  padding:38px 34px;
+  box-shadow:0 3px 15px rgba(0,0,0,.12);
+  transform:scale(1);
+  transform-origin:top center;
+  transition:transform .2s;
+  color:#27364A;
+}
+
+.paper-header {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:20px;
+  border-bottom:2px solid var(--navy);
+}
+
+.paper-logo {
+  color:var(--navy);
+  font-size:18px;
+  font-weight:800;
+}
+
+.paper-logo span {color:var(--gold)}
+
+.paper-type {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.paper h2 {
+  color:var(--navy);
+  font-size:20px;
+  margin:25px 0 6px;
+}
+
+.paper-subtitle {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.document-info {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:27px 0;
+}
+
+.info-label {
+  color:var(--muted);
+  font-size:9px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.info-value {
+  color:var(--navy);
+  font-size:11px;
+  font-weight:600;
+}
+
+.paper-note {
+  margin-top:35px;
+  border-top:1px solid #E8EBEF;
+  padding-top:15px;
+  font-size:11px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.paper-footer {
+  margin-top:45px;
+  text-align:center;
+  font-size:9px;
+  color:#9AA3AE;
+}
+
+.reason-label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin:20px 0 9px;
+  color:var(--navy);
+}
+
+textarea {
+  width:100%;
+  min-height:85px;
+  resize:vertical;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  outline:none;
+  font-size:12px;
+  color:var(--text);
+  background:white;
+}
+
+textarea:focus {border-color:var(--gold)}
+
+.actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  border:0;
+  border-radius:8px;
+  padding:12px 18px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-accept {background:var(--green);color:white}
+.btn-accept:hover {background:#176B48}
+
+.btn-reject {background:var(--red);color:white}
+.btn-reject:hover {background:#A83B3B}
+
+.btn-resubmit {background:var(--orange);color:white}
+.btn-resubmit:hover {background:#946116}
+
+.empty-state {
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+@media(max-width:800px) {
+  .review-layout {grid-template-columns:1fr}
+  .topbar {padding:0 20px}
+  .container {margin:25px auto;padding:0 16px}
+  .client-card {align-items:flex-start;flex-direction:column}
+}
+
+@media print {
+  body * {visibility:hidden}
+  .paper,.paper * {visibility:visible}
+  .paper {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    max-width:none;
+    box-shadow:none;
+    transform:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">Doc<span>Chase</span></div>
+  <div class="top-right">
+    <div class="account-name">Accountant Portal</div>
+    <div class="avatar">A</div>
+  </div>
+</header>
+
+<main class="container">
+
+<a class="back-link" href="/dashboard">← Back to Dashboard</a>
+
+<section class="page-heading">
+  <div>
+    <h1>Document Review</h1>
+    <p class="subtitle">Review, accept, reject, or request resubmission of client documents.</p>
+  </div>
+  <span class="status" id="overallStatus"
+        th:text="${request != null ? '● Request Status: ' + request.status : '● Pending Review'}">● Pending Review</span>
+</section>
+
+<section class="client-card" th:if="${request != null}">
+  <div class="client-info">
+    <h3>Client Information</h3>
+    <div class="client-meta">
+      <span>Client: <strong th:text="${request.client != null ? request.client.name : 'N/A'}">John Smith</strong></span>
+      <span>Request ID: <strong th:text="'#REQ-' + ${request.id}">#REQ-1024</strong></span>
+    </div>
+  </div>
+  <span class="status" th:text="${#lists.size(files)} + ' Documents'">0 Documents</span>
+</section>
+
+<div class="panel empty-state" th:if="${#lists.isEmpty(files)}">
+  No uploaded documents available for review yet.
+</div>
+
+<section class="review-layout" th:if="${!#lists.isEmpty(files)}">
+
+  <div class="panel">
+    <h2 class="section-title">Uploaded Documents</h2>
+
+    <div class="file-list" id="fileList">
+      <button type="button"
+              th:each="file, stat : ${files}"
+              class="file-item"
+              th:classappend="${stat.index == 0} ? ' active'"
+              th:data-id="${file.id}"
+              th:data-name="${file.originalName}"
+              th:data-type="${file.contentType != null ? file.contentType : 'FILE'}"
+              th:data-size="${file.sizeBytes != null ? file.sizeBytes + ' Bytes' : 'N/A'}"
+              th:data-status="${file.status}"
+              th:data-note="${file.reviewNote != null ? file.reviewNote : ''}"
+              th:data-client="${file.client != null ? file.client.name : 'Client'}"
+              onclick="selectFile(this)">
+        <div class="file-icon">DOC</div>
+        <div class="file-details">
+          <div class="file-name" th:text="${file.originalName}">Document.pdf</div>
+          <div class="file-size" th:text="${file.sizeBytes != null ? file.sizeBytes + ' Bytes' : 'Uploaded File'}">2.4 MB</div>
+        </div>
+        <span th:class="${file.status.name().toLowerCase()}" th:text="${file.status}">PENDING</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="section-title">Document Preview</h2>
+
+    <div class="preview-toolbar">
+      <div class="preview-label" id="selectedFile" th:text="${files[0].originalName}">Document.pdf</div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="tool-btn" id="zoomOut" title="Zoom out">−</button>
+        <span class="zoom-value" id="zoomValue">100%</span>
+        <button type="button" class="tool-btn" id="zoomIn" title="Zoom in">+</button>
+        <button type="button" class="tool-btn" id="printBtn" title="Print document">⎙</button>
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <div class="paper" id="paper">
+
+        <div class="paper-header">
+          <div class="paper-logo">Doc<span>Chase</span></div>
+          <div class="paper-type">DOCUMENT COPY</div>
+        </div>
+
+        <h2 id="paperTitle" th:text="${files[0].originalName}">Document</h2>
+        <p class="paper-subtitle" id="paperSubtitle" th:text="${files[0].contentType != null ? files[0].contentType : 'Client Submission'}">PDF File</p>
+
+        <div class="document-info">
+          <div>
+            <div class="info-label">Client Name</div>
+            <div class="info-value" id="paperClient" th:text="${files[0].client != null ? files[0].client.name : 'N/A'}">John Smith</div>
+          </div>
+          <div>
+            <div class="info-label">Document ID</div>
+            <div class="info-value" id="documentId" th:text="'DOC-' + ${files[0].id}">DOC-1</div>
+          </div>
+          <div>
+            <div class="info-label">File Size</div>
+            <div class="info-value" id="paperSize" th:text="${files[0].sizeBytes != null ? files[0].sizeBytes + ' Bytes' : 'N/A'}">0 Bytes</div>
+          </div>
+          <div>
+            <div class="info-label">Review Status</div>
+            <div class="info-value" id="paperStatus" th:text="${files[0].status}">PENDING</div>
+          </div>
+        </div>
+
+        <div class="paper-note" id="paperNote"
+             th:text="${files[0].reviewNote != null && !files[0].reviewNote.isEmpty() ? 'Reviewer Note: ' + files[0].reviewNote : 'Document submitted by client and ready for accountant verification.'}">
+          Document submitted by client and ready for accountant verification.
+        </div>
+
+        <div class="paper-footer">
+          DocChase · Confidential Document
+        </div>
+
+      </div>
+    </div>
+
+    <form id="reviewForm" method="post">
+      <input type="hidden" name="requestId" th:if="${request != null}" th:value="${request.id}"/>
+
+      <label class="reason-label" for="reason">Rejection / Resubmission Note</label>
+      <textarea id="reason" name="reason"
+                th:text="${files[0].reviewNote}"
+                placeholder="Explain why this document needs correction or resubmission..."></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn btn-reject" onclick="submitAction('reject')">Reject Document</button>
+        <button type="button" class="btn btn-resubmit" onclick="submitAction('resubmit')">Request Resubmit</button>
+        <button type="button" class="btn btn-accept" onclick="submitAction('accept')">Accept Document</button>
+      </div>
+    </form>
+
+  </div>
+
+</section>
+</main>
+
+<script th:inline="javascript">
+let currentFileId = /*[[${!#lists.isEmpty(files) ? files[0].id : 0}]]*/ 0;
+let zoom = 100;
+
+const paper = document.getElementById("paper");
+const reasonInput = document.getElementById("reason");
+const reviewForm = document.getElementById("reviewForm");
+
+function selectFile(btn) {
+  document.querySelectorAll(".file-item").forEach(el => el.classList.remove("active"));
+  btn.classList.add("active");
+
+  currentFileId = btn.getAttribute("data-id");
+  const name = btn.getAttribute("data-name");
+  const type = btn.getAttribute("data-type");
+  const size = btn.getAttribute("data-size");
+  const status = btn.getAttribute("data-status");
+  const note = btn.getAttribute("data-note");
+  const client = btn.getAttribute("data-client");
+
+  document.getElementById("selectedFile").textContent = name;
+  document.getElementById("paperTitle").textContent = name;
+  document.getElementById("paperSubtitle").textContent = type;
+  document.getElementById("paperClient").textContent = client;
+  document.getElementById("documentId").textContent = "DOC-" + currentFileId;
+  document.getElementById("paperSize").textContent = size;
+  document.getElementById("paperStatus").textContent = status;
+  document.getElementById("paperNote").textContent = note
+    ? "Reviewer Note: " + note
+    : "Document submitted by client and ready for accountant verification.";
+
+  reasonInput.value = note || "";
+}
+
+function submitAction(action) {
+  if ((action === "reject" || action === "resubmit") && !reasonInput.value.trim()) {
+    alert("Please enter a reason before rejecting or requesting resubmission.");
+    reasonInput.focus();
+    return;
+  }
+  reviewForm.action = "/review/files/" + currentFileId + "/" + action;
+  reviewForm.submit();
+}
+
+document.getElementById("zoomIn")?.addEventListener("click", () => {
+  zoom = Math.min(zoom + 10, 140);
+  paper.style.transform = `scale(${zoom / 100})`;
+  document.getElementById("zoomValue").textContent = zoom + "%";
+});
+
+document.getElementById("zoomOut")?.addEventListener("click", () => {
+  zoom = Math.max(zoom - 10, 70);
+  paper.style.transform = `scale(${zoom / 100})`;
+  document.getElementById("zoomValue").textContent = zoom + "%";
+});
+
+document.getElementById("printBtn")?.addEventListener("click", () => {
+  window.print();
+});
+</script>
+
+</body>
+</html>

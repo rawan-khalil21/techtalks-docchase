@@ -34,6 +34,8 @@ CREATE TABLE files (
   stored_name    VARCHAR(255) NOT NULL UNIQUE,
   content_type   ENUM('application/pdf','image/jpeg') NOT NULL,
   size_bytes     INT UNSIGNED NOT NULL,
+  status         ENUM('PENDING','ACCEPTED','REJECTED','RESUBMIT_REQUESTED') NOT NULL DEFAULT 'PENDING',
+  review_note    VARCHAR(500),
   uploaded_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_files_request
     FOREIGN KEY (request_id) REFERENCES requests(id) ON DELETE CASCADE,

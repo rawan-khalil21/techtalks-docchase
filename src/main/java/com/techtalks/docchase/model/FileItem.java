@@ -26,4 +26,10 @@ public class FileItem {
     private String storedName;
     private String contentType;
     private Integer sizeBytes;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private FileStatus status = FileStatus.PENDING;
+
+    private String reviewNote;
 }
