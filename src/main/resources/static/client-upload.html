@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1E34">
+<title>Upload documents | DocChase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900:#0B1E34; --navy-800:#112B47; --navy-600:#2B4A6B;
+    --slate:#5B6B7C; --gold:#C8A25E; --bg:#EEF1F5; --line:#DCE3EA;
+    --ok:#17794A; --ok-bg:#E8F5EE; --danger:#B3261E; --danger-bg:#FDF0EF;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--navy-900); -webkit-font-smoothing:antialiased; min-height:100vh; }
+
+  header { background:var(--navy-900); color:#fff; padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1.1rem 4.2rem; }
+  .bar { max-width:560px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+  .logo { display:flex; align-items:center; gap:.55rem; font-weight:700; font-size:1.15rem; }
+  .logo svg { width:32px; height:32px; }
+  .logo span span { color:var(--gold); }
+  .firm { font-size:.82rem; color:#A9BACB; }
+
+  main { max-width:560px; margin:-3rem auto 0; padding:0 1rem calc(7rem + env(safe-area-inset-bottom,0px)); }
+  .intro { background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:16px; padding:1.4rem 1.3rem; box-shadow:0 18px 48px -14px rgba(11,30,52,.2); }
+  .intro h1 { font-size:1.35rem; letter-spacing:-.3px; margin-bottom:.4rem; }
+  .intro p { color:var(--slate); font-size:.94rem; line-height:1.6; }
+  .meta { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  .chip { font-size:.8rem; font-weight:500; background:#EAF0F6; color:var(--navy-600); padding:.35rem .7rem; border-radius:999px; }
+  .progress { margin-top:1.1rem; }
+  .progress-top { display:flex; justify-content:space-between; font-size:.85rem; font-weight:500; margin-bottom:.45rem; }
+  .track { height:8px; background:#E3E9EF; border-radius:99px; overflow:hidden; }
+  .fill { height:100%; width:0; background:var(--gold); border-radius:99px; transition:width .3s; }
+
+  .items { margin-top:1rem; display:grid; gap:.85rem; }
+  .item { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:1.1rem; }
+  .item.done { border-color:#B9DEC9; }
+  .item.rejected { border-color:#F0C9C6; }
+  .item-head { display:flex; justify-content:space-between; gap:.75rem; align-items:flex-start; }
+  .item h2 { font-size:1rem; font-weight:600; }
+  .item .hint { color:var(--slate); font-size:.86rem; margin-top:.2rem; line-height:1.5; }
+  .tag { flex:none; font-size:.75rem; font-weight:600; padding:.25rem .6rem; border-radius:99px; background:#EEF1F5; color:var(--slate); }
+  .done .tag { background:var(--ok-bg); color:var(--ok); }
+  .rejected .tag { background:var(--danger-bg); color:var(--danger); }
+  .reason { margin-top:.8rem; background:var(--danger-bg); color:var(--danger); border-radius:10px; padding:.7rem .85rem; font-size:.88rem; line-height:1.5; }
+
+  .drop {
+    margin-top:.9rem; display:flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center;
+    border:2px dashed #BCC9D6; border-radius:12px; padding:1.2rem .8rem; background:#F8FAFC; cursor:pointer; min-height:92px; justify-content:center;
+    transition:border-color .15s, background .15s;
+  }
+  .drop:hover, .drop:focus-within { border-color:var(--navy-600); background:#fff; }
+  .drop svg { width:26px; height:26px; color:var(--navy-600); }
+  .drop strong { font-size:.95rem; }
+  .drop small { color:var(--slate); font-size:.8rem; }
+  .drop input { position:absolute; width:1px; height:1px; opacity:0; }
+
+  .file { margin-top:.9rem; display:flex; align-items:center; gap:.75rem; background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:.7rem .8rem; }
+  .file .ic { flex:none; width:40px; height:40px; border-radius:9px; background:var(--navy-900); color:var(--gold); display:grid; place-items:center; font-size:.68rem; font-weight:700; }
+  .file .info { flex:1; min-width:0; }
+  .file .name { font-size:.9rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .file .size { font-size:.78rem; color:var(--slate); }
+  .file .mini { height:4px; background:#E3E9EF; border-radius:9px; margin-top:.35rem; overflow:hidden; }
+  .file .mini i { display:block; height:100%; width:0; background:var(--navy-600); transition:width .15s; }
+  .file button { flex:none; border:0; background:none; color:var(--navy-600); font:inherit; font-size:.85rem; font-weight:600; padding:.6rem .5rem; cursor:pointer; border-radius:8px; }
+  .file button:hover { background:#EAF0F6; }
+  .err { color:var(--danger); font-size:.85rem; margin-top:.6rem; line-height:1.5; }
+
+  .submit-bar { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px)); }
+  .submit-bar > div { max-width:560px; margin:0 auto; }
+  .submit { width:100%; font:inherit; font-size:1rem; font-weight:600; padding:1rem; border:0; border-radius:12px; color:#fff; cursor:pointer; background:linear-gradient(180deg,var(--navy-800),var(--navy-900)); }
+  .submit:disabled { background:#B7C2CE; cursor:not-allowed; }
+  a:focus-visible, button:focus-visible, .drop:focus-within { outline:3px solid var(--gold); outline-offset:2px; }
+
+  .state { text-align:center; padding:2rem 1.2rem; }
+  .state .big { width:64px; height:64px; border-radius:50%; margin:0 auto 1rem; display:grid; place-items:center; font-size:1.8rem; }
+  .state.good .big { background:var(--ok-bg); color:var(--ok); }
+  .state.bad .big { background:var(--danger-bg); color:var(--danger); }
+  .state h1 { font-size:1.35rem; margin-bottom:.5rem; }
+  .state p { color:var(--slate); line-height:1.65; font-size:.95rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#C8A25E"/><path d="M15 11h13l7 7v19a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2Z" fill="#0B1E34"/><path d="M28 11v7h7" stroke="#C8A25E" stroke-width="2" stroke-linejoin="round"/><path d="m18.5 28 4 4 7.5-8" stroke="#C8A25E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Doc<span>Chase</span></span>
+    </div>
+    <div class="firm" id="firm"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Main upload view -->
+  <section id="view-upload">
+    <div class="intro">
+      <h1 id="hello"></h1>
+      <p>Please upload the documents below. You can take a photo with your phone or choose a file. No account needed.</p>
+      <div class="meta"><span class="chip" id="due"></span><span class="chip">PDF or JPG · max 10 MB</span></div>
+      <div class="progress">
+        <div class="progress-top"><span id="count"></span><span id="pct"></span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </div>
+    </div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <!-- Success view -->
+  <section id="view-done" class="intro state good" hidden>
+    <div class="big">✓</div>
+    <h1>All done, thank you!</h1>
+    <p>Your documents were sent to your accountant. If anything needs fixing, you'll get a new link.</p>
+  </section>
+
+  <!-- Expired link view -->
+  <section id="view-expired" class="intro state bad" hidden>
+    <div class="big">!</div>
+    <h1>This link has expired</h1>
+    <p>For your security, upload links work for a limited time. Please contact your accountant and ask for a new link.</p>
+  </section>
+</main>
+
+<div class="submit-bar" id="submitBar"><div><button class="submit" id="submit" disabled>Send to my accountant</button></div></div>
+
+<script>
+/* ---------- Mock data: replace with GET /api/upload/{token} ---------- */
+const token = new URLSearchParams(location.search).get("t");
+const request = {
+  firm: "Haddad & Partners",
+  clientName: "Maya",
+  dueDate: "30 Nov 2026",
+  expired: new URLSearchParams(location.search).has("expired"), // preview: ?expired
+  items: [
+    { id: 1, title: "Bank statement", hint: "Full statement for October.", status: "REJECTED", reason: "The photo is blurry. Please retake it in good light." },
+    { id: 2, title: "Sales invoices", hint: "All invoices issued in October.", status: "PENDING" },
+    { id: 3, title: "Expense receipts", hint: "Fuel, supplies, rent… anything you paid for.", status: "PENDING" }
+  ]
+};
+
+const MAX = 10 * 1024 * 1024;
+const OK_TYPES = ["application/pdf", "image/jpeg"];
+const $ = id => document.getElementById(id);
+const uploaded = {}; // itemId -> { name, size, ext }
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+const fmt = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1048576).toFixed(1) + " MB";
+
+function render() {
+  $("firm").textContent = request.firm;
+  $("hello").textContent = "Hi " + request.clientName + ", " + request.firm + " needs a few documents";
+  $("due").textContent = "Due " + request.dueDate;
+  const box = $("items"); box.textContent = "";
+
+  request.items.forEach(it => {
+    const f = uploaded[it.id];
+    const card = el("article", "item" + (f ? " done" : it.status === "REJECTED" ? " rejected" : ""));
+    const head = el("div", "item-head");
+    const left = el("div"); left.append(el("h2", "", it.title), el("p", "hint", it.hint));
+    head.append(left, el("span", "tag", f ? "Uploaded" : it.status === "REJECTED" ? "Resubmit" : "Required"));
+    card.append(head);
+
+    if (!f && it.status === "REJECTED") card.append(el("div", "reason", "Your accountant says: " + it.reason));
+
+    if (f) {
+      const row = el("div", "file");
+      row.append(el("div", "ic", f.ext));
+      const info = el("div", "info"); info.append(el("div", "name", f.name), el("div", "size", fmt(f.size)));
+      row.append(info);
+      const rm = el("button", "", "Replace"); rm.type = "button";
+      rm.onclick = () => { delete uploaded[it.id]; render(); };
+      row.append(rm);
+      card.append(row);
+    } else {
+      const lab = el("label", "drop");
+      lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>';
+      lab.append(el("strong", "", "Take photo or choose file"), el("small", "", "PDF or JPG, up to 10 MB"));
+      const input = document.createElement("input");
+      input.type = "file"; input.accept = "application/pdf,image/jpeg,.pdf,.jpg,.jpeg";
+      const err = el("div", "err"); err.hidden = true; err.setAttribute("role", "alert");
+      input.onchange = () => handleFile(it, input.files[0], card, lab, err);
+      lab.append(input); card.append(lab, err);
+    }
+    box.append(card);
+  });
+  updateProgress();
+}
+
+function handleFile(it, file, card, lab, err) {
+  err.hidden = true;
+  if (!file) return;
+  const okType = OK_TYPES.includes(file.type) || /\.(pdf|jpe?g)$/i.test(file.name);
+  if (!okType) return showErr(err, "This file type isn't supported. Please upload a PDF or JPG.");
+  if (file.size > MAX) return showErr(err, "This file is " + fmt(file.size) + ". The maximum size is 10 MB.");
+
+  // Upload progress (simulated). TODO: POST FormData to /api/upload/{token}/{itemId}
+  const ext = /\.pdf$/i.test(file.name) ? "PDF" : "JPG";
+  lab.hidden = true;
+  const row = el("div", "file");
+  const info = el("div", "info"); const bar = el("div", "mini"); const i = document.createElement("i"); bar.append(i);
+  info.append(el("div", "name", file.name), el("div", "size", "Uploading…"), bar);
+  row.append(el("div", "ic", ext), info); card.insertBefore(row, err);
+  let p = 0;
+  const t = setInterval(() => {
+    p += 20; i.style.width = p + "%";
+    if (p >= 100) { clearInterval(t); uploaded[it.id] = { name: file.name, size: file.size, ext }; render(); }
+  }, 150);
+}
+function showErr(err, msg) { err.textContent = msg; err.hidden = false; }
+
+function updateProgress() {
+  const total = request.items.length, n = Object.keys(uploaded).length;
+  $("count").textContent = n + " of " + total + " uploaded";
+  $("pct").textContent = Math.round(n / total * 100) + "%";
+  $("fill").style.width = (n / total * 100) + "%";
+  $("submit").disabled = n < total;
+}
+
+$("submit").onclick = () => {
+  // TODO: POST /api/upload/{token}/submit
+  $("view-upload").hidden = true; $("submitBar").hidden = true; $("view-done").hidden = false;
+  window.scrollTo(0, 0);
+};
+
+if (request.expired) {
+  $("view-upload").hidden = true; $("submitBar").hidden = true; $("view-expired").hidden = false; $("firm").textContent = request.firm;
+} else render();
+</script>
+</body>
+</html>
