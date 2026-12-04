@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountant Login | DocChase</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy-950: #071423;
+    --navy-900: #0B1E34;
+    --navy-800: #112B47;
+    --navy-600: #2B4A6B;
+    --slate: #5B6B7C;
+    --gold: #C8A25E;
+    --bg: #EEF1F5;
+    --card: #FFFFFF;
+    --line: #DCE3EA;
+    --danger: #B3261E;
+    --danger-bg: #FDF0EF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--navy-900);
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* BRAND SECTION */
+
+.brand {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(900px 500px at -10% -10%, rgba(200,162,94,.18), transparent 60%),
+        radial-gradient(700px 500px at 110% 110%, rgba(43,74,107,.55), transparent 60%),
+        linear-gradient(200deg, var(--navy-800), var(--navy-950));
+}
+
+.brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.brand > * {
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.logo-mark {
+    width: 44px;
+    height: 44px;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.2px;
+}
+
+.logo-text span {
+    color: var(--gold);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -.8px;
+    max-width: 14ch;
+}
+
+.hero p {
+    margin-top: 1.2rem;
+    color: #A9BACB;
+    line-height: 1.75;
+    max-width: 40ch;
+    font-size: 1.02rem;
+}
+
+.features {
+    list-style: none;
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.1rem;
+}
+
+.features li {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    color: #D5DEE8;
+    font-size: .97rem;
+}
+
+.features .ic {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(200,162,94,.12);
+    border: 1px solid rgba(200,162,94,.35);
+    color: var(--gold);
+}
+
+.features svg {
+    width: 19px;
+    height: 19px;
+}
+
+.brand-foot {
+    color: #7E92A8;
+    font-size: .85rem;
+}
+
+/* LOGIN SECTION */
+
+.panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 2.8rem 2.6rem 2.2rem;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(11,30,52,.04),
+                0 18px 48px -12px rgba(11,30,52,.18);
+    animation: rise .5s ease-out both;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--navy-600);
+    background: #EAF0F6;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+}
+
+.badge svg {
+    width: 15px;
+    height: 15px;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin-bottom: .45rem;
+}
+
+.sub {
+    color: var(--slate);
+    margin-bottom: 1.9rem;
+    line-height: 1.6;
+    font-size: .96rem;
+}
+
+/* ALERT */
+
+.alert {
+    display: none;
+    gap: .6rem;
+    align-items: flex-start;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #F0C9C6;
+    border-radius: 10px;
+    padding: .8rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.alert.show {
+    display: flex;
+}
+
+.alert svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+}
+
+/* INPUTS */
+
+.field {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    font-size: .9rem;
+    margin-bottom: .5rem;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box .lead {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 19px;
+    height: 19px;
+    color: #8697A9;
+    pointer-events: none;
+    transition: color .15s;
+}
+
+input[type=email],
+input[type=password],
+input[type=text] {
+    width: 100%;
+    font: inherit;
+    font-size: .97rem;
+    padding: .85rem 1rem .85rem 2.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #F8FAFC;
+    color: var(--navy-900);
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+input::placeholder {
+    color: #9AA9B8;
+}
+
+input:hover {
+    border-color: #C3CFDB;
+}
+
+input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--navy-600);
+    box-shadow: 0 0 0 4px rgba(43,74,107,.14);
+}
+
+.input-box:focus-within .lead {
+    color: var(--navy-600);
+}
+
+input.invalid {
+    border-color: var(--danger);
+    background: #fff;
+}
+
+#password {
+    padding-right: 3rem;
+}
+
+.toggle {
+    position: absolute;
+    right: .45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    color: #8697A9;
+    cursor: pointer;
+}
+
+.toggle:hover {
+    background: #EDF1F5;
+    color: var(--navy-800);
+}
+
+.toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.toggle .off {
+    display: none;
+}
+
+.toggle.on .off {
+    display: block;
+}
+
+.toggle.on .on {
+    display: none;
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: .83rem;
+    margin-top: .4rem;
+    min-height: 1.1em;
+}
+
+/* REMEMBER & FORGOT PASSWORD */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: .2rem 0 1.5rem;
+    font-size: .88rem;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--slate);
+    cursor: pointer;
+    margin: 0;
+    font-weight: 400;
+    font-size: .88rem;
+}
+
+.remember input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--navy-800);
+    cursor: pointer;
+}
+
+.row a {
+    color: var(--navy-600);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.row a:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+
+button.primary {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: .95rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(180deg, var(--navy-800), var(--navy-900));
+    box-shadow: 0 6px 16px -6px rgba(11,30,52,.55);
+    transition: transform .12s, box-shadow .15s, filter .15s;
+}
+
+button.primary:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 10px 22px -8px rgba(11,30,52,.6);
+}
+
+button.primary:active {
+    transform: translateY(1px);
+}
+
+button.primary:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    filter: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+.remember input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* SECURITY */
+
+.secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    color: #7A8B9C;
+    font-size: .82rem;
+}
+
+.secure svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    body {
+        grid-template-columns: 1fr;
+        background: linear-gradient(180deg, var(--navy-900) 0 220px, var(--bg) 220px);
+    }
+
+    .brand {
+        display: none;
+    }
+
+    .panel {
+        align-items: flex-start;
+        padding: 2.5rem 1rem;
+    }
+
+    .card {
+        padding: 2rem 1.5rem 1.6rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .row {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BRAND PANEL -->
+
+<aside class="brand" aria-hidden="true">
+
+    <div class="logo">
+
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="#C8A25E"/>
+            <path d="M15 11h13l7 7v19a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2Z" fill="#0B1E34"/>
+            <path d="M28 11v7h7" stroke="#C8A25E" stroke-width="2" stroke-linejoin="round"/>
+            <path d="m18.5 28 4 4 7.5-8" stroke="#C8A25E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="logo-text">Doc<span>Chase</span></div>
+
+    </div>
+
+    <div class="hero">
+
+        <h2>Manage your documents with precision.</h2>
+
+        <p>
+            One platform to organize company documents and let your accounting team find, track, and follow up on them with ease.
+        </p>
+
+        <ul class="features">
+
+            <li>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+                    </svg>
+                </span>
+                Keep documents organized in clear folders
+            </li>
+
+            <li>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </span>
+                Track the status of every document
+            </li>
+
+            <li>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="10" width="16" height="10" rx="2"/>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    </svg>
+                </span>
+                Secure access based on user roles
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="brand-foot">
+        © 2026 DocChase. All rights reserved.
+    </div>
+
+</aside>
+
+
+<!-- LOGIN PANEL -->
+
+<main class="panel">
+
+    <div class="card">
+
+        <span class="badge">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+
+            Accountant Portal
+
+        </span>
+
+        <h1>Welcome back</h1>
+
+        <p class="sub">
+            Sign in to access and follow up on your documents.
+        </p>
+
+        <div id="formAlert" class="alert" role="alert">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5M12 16.5v.01"/>
+            </svg>
+
+            <span id="alertText"></span>
+
+        </div>
+
+
+        <form id="loginForm" novalidate>
+
+            <div class="field">
+
+                <label for="email">Email address</label>
+
+                <div class="input-box">
+
+                    <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3.5 7 8.5 6 8.5-6"/>
+                    </svg>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@company.com"
+                        autocomplete="username"
+                    >
+
+                </div>
+
+                <div class="field-error" id="emailError"></div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+
+                    <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="10" width="16" height="10" rx="2"/>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    </svg>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+
+                    <button type="button" class="toggle" id="togglePw" aria-label="Show password">
+
+                        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+
+                        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <div class="field-error" id="passwordError"></div>
+
+            </div>
+
+
+            <div class="row">
+
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+
+                <a href="#" id="forgotPassword">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <button type="submit" class="primary" id="submitBtn">
+                Sign in
+            </button>
+
+        </form>
+
+
+        <div class="secure">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+
+            Secure access for accountants
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+// Password visibility
+
+const emailEl = document.getElementById("email");
+const passEl = document.getElementById("password");
+
+const emailErr = document.getElementById("emailError");
+const passErr = document.getElementById("passwordError");
+
+const alertBox = document.getElementById("formAlert");
+const alertText = document.getElementById("alertText");
+
+const btn = document.getElementById("submitBtn");
+const toggle = document.getElementById("togglePw");
+
+
+toggle.addEventListener("click", () => {
+
+    const show = passEl.type === "password";
+
+    passEl.type = show ? "text" : "password";
+
+    toggle.classList.toggle("on", show);
+
+    toggle.setAttribute(
+        "aria-label",
+        show ? "Hide password" : "Show password"
+    );
+
+});
+
+
+// Field validation
+
+function setError(input, element, message) {
+
+    element.textContent = message;
+
+    input.classList.toggle("invalid", !!message);
+
+}
+
+
+function validate() {
+
+    let valid = true;
+
+    const email = emailEl.value.trim();
+    const password = passEl.value;
+
+    if (!email) {
+
+        setError(emailEl, emailErr, "Enter your email address.");
+
+        valid = false;
+
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        setError(emailEl, emailErr, "Enter a valid email address.");
+
+        valid = false;
+
+    } else {
+
+        setError(emailEl, emailErr, "");
+
+    }
+
+
+    if (!password) {
+
+        setError(passEl, passErr, "Enter your password.");
+
+        valid = false;
+
+    } else if (password.length < 6) {
+
+        setError(passEl, passErr, "Password must be at least 6 characters.");
+
+        valid = false;
+
+    } else {
+
+        setError(passEl, passErr, "");
+
+    }
+
+    return valid;
+
+}
+
+
+// Alert messages
+
+function showAlert(message) {
+
+    alertText.textContent = message;
+
+    alertBox.classList.add("show");
+
+}
+
+
+function hideAlert() {
+
+    alertBox.classList.remove("show");
+
+}
+
+
+// Login form
+
+document.getElementById("loginForm").addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    hideAlert();
+
+    if (!validate()) return;
+
+    showAlert(
+        "Login interface is ready. Backend authentication is not connected yet."
+    );
+
+});
+
+
+// Forgot password
+
+document.getElementById("forgotPassword").addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    hideAlert();
+
+    showAlert(
+        "Password recovery will be connected later."
+    );
+
+});
+
+
+// Clear errors while typing
+
+emailEl.addEventListener("input", () => {
+
+    setError(emailEl, emailErr, "");
+
+    hideAlert();
+
+});
+
+
+passEl.addEventListener("input", () => {
+
+    setError(passEl, passErr, "");
+
+    hideAlert();
+
+});
+
+</script>
+
+</body>
+</html>
