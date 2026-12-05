@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | DocChase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #0B1E34;
+    --gold: #D5AD58;
+    --bg: #F5F7FA;
+    --white: #FFFFFF;
+    --text: #26364A;
+    --muted: #8491A3;
+    --border: #E8EDF2;
+    --green: #21966B;
+    --red: #D45D5D;
+    --blue: #4779B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 12px;
+    margin-bottom: 48px;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    background: var(--gold);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-label {
+    color: #8291A4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 0 13px;
+    margin-bottom: 14px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-links a {
+    color: #B7C2D0;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.nav-links a i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(213,173,88,.13);
+    color: var(--gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 20px;
+}
+
+.sidebar-bottom a {
+    color: #B7C2D0;
+    text-decoration: none;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 35px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong {
+    color: var(--navy);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* NOTIFICATIONS */
+.notification {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--navy);
+    position: relative;
+}
+
+/* PROFILE DROPDOWN */
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #E9D9B5;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.profile-info small {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 3px;
+}
+
+.profile-btn > i {
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform .2s;
+}
+
+.profile-dropdown.open .profile-btn > i {
+    transform: rotate(180deg);
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 13px);
+    right: 0;
+    width: 220px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 12px 30px rgba(11,30,52,.13);
+    display: none;
+    z-index: 20;
+}
+
+.profile-dropdown.open .profile-menu {
+    display: block;
+}
+
+.profile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.profile-menu a i {
+    width: 17px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.profile-menu a:hover {
+    background: #F5F7FA;
+    color: var(--navy);
+}
+
+.profile-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+}
+
+.profile-menu a.logout-link,
+.profile-menu a.logout-link i {
+    color: var(--red);
+}
+
+/* WELCOME */
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+    gap: 15px;
+}
+
+.welcome h1 {
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.date-label {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    color: var(--text);
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+    min-width: 0;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.icon-gold { background: #F8F0DF; color: #B38A36; }
+.icon-blue { background: #EAF1FA; color: var(--blue); }
+.icon-green { background: #E7F5EF; color: var(--green); }
+.icon-red { background: #FCECEC; color: var(--red); }
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: var(--navy);
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.stat-note {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* CONTENT */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.panel-header h3 {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.view-all {
+    color: #B38A36;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* DESKTOP TABLE */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    padding: 12px 10px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    background: #FAFBFC;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #F0F2F5;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.client-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.client-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #EDF1F6;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.client-name {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.client-email {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.pending { background: #FFF5E3; color: #B78529; }
+.complete { background: #E7F5EF; color: #21845F; }
+.partial { background: #EAF1FA; color: #4779B8; }
+
+/* RIGHT COLUMN */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.progress-item {
+    margin-bottom: 21px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+.progress-info strong {
+    color: var(--navy);
+}
+
+.progress-info span {
+    color: var(--muted);
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 20px;
+    background: #EDF0F4;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--gold);
+}
+
+/* ACTIVITY */
+.activity {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 17px;
+    position: relative;
+}
+
+.activity:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    background: var(--border);
+    left: 14px;
+    top: 31px;
+    bottom: 0;
+}
+
+.activity-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    background: #F8F0DF;
+    color: #B38A36;
+    z-index: 1;
+}
+
+.activity-text strong {
+    display: block;
+    font-size: 10px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.activity-text p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.activity-text small {
+    display: block;
+    color: #A6AFBB;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* MOBILE MENU */
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: white;
+    color: var(--navy);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+        transition: .25s;
+        box-shadow: 5px 0 25px rgba(0,0,0,.12);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main {
+        padding: 20px 15px;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        gap: 12px;
+        margin-bottom: 27px;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    /* CONVERT TABLE ROWS INTO MOBILE CARDS */
+    .table-wrap {
+        overflow-x: visible;
+    }
+
+    table,
+    tbody {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 10px;
+        padding: 15px 12px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #FFFFFF;
+        white-space: normal;
+    }
+
+    tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    tbody td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    tbody td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    tbody td:nth-child(2)::before {
+        content: "REQUEST";
+    }
+
+    tbody td:nth-child(3)::before {
+        content: "DATE";
+    }
+
+    tbody td:nth-child(4)::before {
+        content: "STATUS";
+    }
+
+    tbody td:nth-child(2)::before,
+    tbody td:nth-child(3)::before,
+    tbody td:nth-child(4)::before {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        margin-bottom: 7px;
+    }
+}
+
+@media(max-width: 390px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .breadcrumb {
+        font-size: 10px;
+    }
+
+    .notification {
+        width: 35px;
+        height: 35px;
+    }
+
+    .avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .panel-header h3 {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-file-invoice"></i>
+            </div>
+            <h2>Doc<span>Chase</span></h2>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="nav-links">
+            <a href="accountant-dashboard.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+
+            <a href="clients-templates.html">
+                <i class="fa-solid fa-users"></i> Clients & Templates
+            </a>
+
+            <a href="document-review.html">
+                <i class="fa-solid fa-folder-open"></i> Document Review
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:15px;">
+                <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    Pages / <strong>Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <button class="profile-btn"
+                            onclick="toggleProfileMenu()"
+                            aria-expanded="false"
+                            aria-controls="profileMenu">
+
+                        <div class="avatar">AC</div>
+
+                        <div class="profile-info">
+                            <strong>Accountant</strong>
+                            <small>Accountant Portal</small>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+
+                        <a href="#" onclick="return false;">
+                            <i class="fa-regular fa-user"></i>
+                            My Profile
+                        </a>
+
+                        <a href="#" onclick="return false;">
+                            <i class="fa-solid fa-gear"></i>
+                            Account Settings
+                        </a>
+
+                        <div class="profile-divider"></div>
+
+                        <a href="login.html" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Sign Out
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <h1>Good day, Accountant!</h1>
+                <p>Here's what's happening with your clients and document requests.</p>
+            </div>
+
+            <div class="date-label">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Clients</span>
+                    <div class="stat-icon icon-gold">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <h2>128</h2>
+                <div class="stat-note">Registered clients</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Requests</span>
+                    <div class="stat-icon icon-blue">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                </div>
+                <h2>246</h2>
+                <div class="stat-note">All document requests</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Pending Requests</span>
+                    <div class="stat-icon icon-red">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                </div>
+                <h2>38</h2>
+                <div class="stat-note">Awaiting client documents</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Completed Requests</span>
+                    <div class="stat-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <h2>172</h2>
+                <div class="stat-note">Successfully completed</div>
+            </div>
+
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Recent Document Requests</h3>
+                    <a href="document-review.html" class="view-all">View all</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>CLIENT</th>
+                                <th>REQUEST</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <div class="client-cell">
+                                        <div class="client-avatar">JD</div>
+                                        <div>
+                                            <div class="client-name">John Doe</div>
+                                            <div class="client-email">john@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Tax Documents</td>
+                                <td>Nov 28, 2026</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="client-cell">
+                                        <div class="client-avatar">SM</div>
+                                        <div>
+                                            <div class="client-name">Sarah Miller</div>
+                                            <div class="client-email">sarah@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Financial Report</td>
+                                <td>Nov 27, 2026</td>
+                                <td><span class="status complete">Complete</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="client-cell">
+                                        <div class="client-avatar">MJ</div>
+                                        <div>
+                                            <div class="client-name">Michael Johnson</div>
+                                            <div class="client-email">michael@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Bank Statements</td>
+                                <td>Nov 26, 2026</td>
+                                <td><span class="status partial">Partial</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="client-cell">
+                                        <div class="client-avatar">EW</div>
+                                        <div>
+                                            <div class="client-name">Emma Wilson</div>
+                                            <div class="client-email">emma@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Invoice Records</td>
+                                <td>Nov 25, 2026</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <!-- REQUEST OVERVIEW -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Request Overview</h3>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <strong>Completed</strong>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <strong>Pending</strong>
+                            <span>15%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:15%;background:#D58B70"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item" style="margin-bottom:0">
+                        <div class="progress-info">
+                            <strong>In Progress</strong>
+                            <span>15%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:15%;background:#7196C2"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                        </div>
+                        <div class="activity-text">
+                            <strong>New document uploaded</strong>
+                            <p>John Doe uploaded Tax Documents.</p>
+                            <small>Today, 10:30 AM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="activity-text">
+                            <strong>Request completed</strong>
+                            <p>Sarah Miller completed her request.</p>
+                            <small>Yesterday, 2:15 PM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+                        <div class="activity-text">
+                            <strong>New request created</strong>
+                            <p>A document request was created.</p>
+                            <small>Nov 27, 2026</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+/* MOBILE SIDEBAR */
+function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* PROFILE DROPDOWN */
+function toggleProfileMenu() {
+    const dropdown = document.getElementById('profileDropdown');
+    const isOpen = dropdown.classList.toggle('open');
+
+    dropdown.querySelector('.profile-btn')
+        .setAttribute('aria-expanded', isOpen);
+}
+
+/* CLOSE PROFILE MENU WHEN CLICKING OUTSIDE */
+document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('profileDropdown');
+
+    if (!dropdown.contains(event.target)) {
+        dropdown.classList.remove('open');
+        dropdown.querySelector('.profile-btn')
+            .setAttribute('aria-expanded', 'false');
+    }
+});
+
+/* CURRENT DATE */
+document.getElementById('currentDate').textContent =
+    new Date().toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    });
+</script>
+
+</body>
+</html>
