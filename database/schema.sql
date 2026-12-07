@@ -43,3 +43,11 @@ CREATE TABLE files (
     FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
   CONSTRAINT chk_files_size CHECK (size_bytes <= 10485760)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS accountants (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name     VARCHAR(100)  NOT NULL,
+    email         VARCHAR(255)  NOT NULL UNIQUE,
+    password_hash VARCHAR(255)  NOT NULL,
+    created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
