@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -811,9 +810,9 @@ function hideAlert() {
 }
 
 
-// Login form
+// Login form connected to Spring Boot
 
-document.getElementById("loginForm").addEventListener("submit", (event) => {
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
@@ -821,9 +820,45 @@ document.getElementById("loginForm").addEventListener("submit", (event) => {
 
     if (!validate()) return;
 
-    showAlert(
-        "Login interface is ready. Backend authentication is not connected yet."
-    );
+    btn.disabled = true;
+    btn.textContent = "Signing in...";
+
+    try {
+
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: emailEl.value.trim(),
+                password: passEl.value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            showAlert(data.message || "Invalid email or password.");
+
+            return;
+        }
+
+        window.location.href = "/accountant-dashboard.html";
+
+    } catch (error) {
+
+        showAlert(
+            "Unable to connect to the server. Please try again."
+        );
+
+    } finally {
+
+        btn.disabled = false;
+        btn.textContent = "Sign in";
+
+    }
 
 });
 

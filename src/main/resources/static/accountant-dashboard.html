@@ -781,7 +781,7 @@ td {
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="login.html">
+            <a href="#" onclick="logout(event)">
                 <i class="fa-solid fa-right-from-bracket"></i> Sign Out
             </a>
         </div>
@@ -837,7 +837,7 @@ td {
 
                         <div class="profile-divider"></div>
 
-                        <a href="login.html" class="logout-link">
+                        <a href="#" class="logout-link" onclick="logout(event)">
                             <i class="fa-solid fa-right-from-bracket"></i>
                             Sign Out
                         </a>
@@ -1123,6 +1123,27 @@ document.getElementById('currentDate').textContent =
         day: 'numeric',
         year: 'numeric'
     });
+
+/* LOGOUT */
+async function logout(event) {
+    event.preventDefault();
+
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST"
+        });
+
+        if (!response.ok) {
+            alert("Unable to sign out. Please try again.");
+            return;
+        }
+
+        window.location.replace("/login.html");
+
+    } catch (error) {
+        alert("Unable to connect to the server. Please try again.");
+    }
+}
 </script>
 
 </body>
