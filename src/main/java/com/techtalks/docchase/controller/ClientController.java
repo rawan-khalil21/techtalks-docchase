@@ -1,4 +1,12 @@
+
 package com.techtalks.docchase.controller;
+
+import com.techtalks.docchase.model.Client;
+import com.techtalks.docchase.model.ClientRequest;
+import com.techtalks.docchase.model.RequestTemplate;
+import com.techtalks.docchase.repository.ClientRepository;
+import com.techtalks.docchase.repository.ClientRequestRepository;
+import com.techtalks.docchase.repository.RequestTemplateRepository;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -6,9 +14,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -16,65 +26,105 @@ import java.util.Map;
 @RequestMapping("/clients")
 public class ClientController {
 
-    private final List<Object> mockClients = new ArrayList<>();
-    private final List<Object> mockTemplates = new ArrayList<>();
+    private final ClientRepository clientRepository;
+    private final RequestTemplateRepository requestTemplateRepository;
+    private final ClientRequestRepository clientRequestRepository;
 
-    public ClientController() {
-        Map<String, String> c1 = new HashMap<>();
-        c1.put("id", "1");
-        c1.put("name", "شركة الأمل للتجارة");
-        c1.put("email", "info@alamal.com");
-        c1.put("phone", "70123456");
-        mockClients.add(c1);
+    public ClientController(
+            ClientRepository clientRepository,
+            RequestTemplateRepository requestTemplateRepository,
+            ClientRequestRepository clientRequestRepository) {
 
-        Map<String, String> c2 = new HashMap<>();
-        c2.put("id", "2");
-        c2.put("name", "مؤسسة النور");
-        c2.put("email", "contact@alnoor.com");
-        c2.put("phone", "71654321");
-        mockClients.add(c2);
-
-        Map<String, String> t1 = new HashMap<>();
-        t1.put("id", "1");
-        t1.put("title", "تأسيس شركة جديدة");
-        t1.put("docs", "السجل التجاري، الهوية الشخصية، عقد الإيجار");
-        mockTemplates.add(t1);
-
-        Map<String, String> t2 = new HashMap<>();
-        t2.put("id", "2");
-        t2.put("title", "التصريح الضريبي السنوي");
-        t2.put("docs", "كشف حساب بنكي، فواتير المبيعات، ميزانية العام");
-        mockTemplates.add(t2);
+        this.clientRepository = clientRepository;
+        this.requestTemplateRepository = requestTemplateRepository;
+        this.clientRequestRepository = clientRequestRepository;
     }
 
     @GetMapping
     public String showClientsAndTemplates(Model model) {
-        model.addAttribute("clients", mockClients);
-        model.addAttribute("templates", mockTemplates);
+
+        model.addAttribute("clients", clientRepository.findAll());
+
+        model.addAttribute(
+                "templates",
+                requestTemplateRepository.findAll()
+        );
+
         return "clients";
     }
 
+    @GetMapping("/{id}/details")
+    @ResponseBody
+    public Map<String, Object> getClientDetails(@PathVariable Long id) {
+
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Client not found"));
+
+        Map<String, Object> clientData = new LinkedHashMap<>();
+
+        clientData.put("id", client.getId());
+        clientData.put("name", client.getName());
+        clientData.put("email", client.getEmail());
+        clientData.put("phone", client.getPhone());
+        clientData.put("companyName", client.getCompanyName());
+
+        List<ClientRequest> clientRequests =
+                clientRequestRepository.findByClient_IdOrderByDueDateAsc(id);
+
+        List<Map<String, Object>> requestsData = new ArrayList<>();
+
+        for (ClientRequest request : clientRequests) {
+
+            Map<String, Object> requestData = new LinkedHashMap<>();
+
+            requestData.put("id", request.getId());
+            requestData.put("title", request.getTitle());
+            requestData.put("dueDate", request.getDueDate());
+            requestData.put("status", request.getStatus());
+            requestData.put("requiredDocuments", request.getRequiredDocuments());
+
+            requestsData.add(requestData);
+        }
+
+        Map<String, Object> response = new LinkedHashMap<>();
+
+        response.put("client", clientData);
+        response.put("requests", requestsData);
+
+        return response;
+    }
+
     @PostMapping("/add")
-    public String addClient(@RequestParam String name,
-                            @RequestParam String email,
-                            @RequestParam String phone) {
-        Map<String, String> newClient = new HashMap<>();
-        newClient.put("id", String.valueOf(mockClients.size() + 1));
-        newClient.put("name", name);
-        newClient.put("email", email);
-        newClient.put("phone", phone);
-        mockClients.add(newClient);
+    public String addClient(
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam(required = false) String phone,
+            @RequestParam(required = false) String companyName) {
+
+        Client client = new Client();
+
+        client.setName(name);
+        client.setEmail(email);
+        client.setPhone(phone);
+        client.setCompanyName(companyName);
+
+        clientRepository.save(client);
+
         return "redirect:/clients";
     }
 
     @PostMapping("/templates/add")
-    public String addTemplate(@RequestParam String title,
-                              @RequestParam String docs) {
-        Map<String, String> newTemplate = new HashMap<>();
-        newTemplate.put("id", String.valueOf(mockTemplates.size() + 1));
-        newTemplate.put("title", title);
-        newTemplate.put("docs", docs);
-        mockTemplates.add(newTemplate);
+    public String addTemplate(
+            @RequestParam String title,
+            @RequestParam String docs) {
+
+        RequestTemplate template = new RequestTemplate();
+
+        template.setTitle(title);
+        template.setDocs(docs);
+
+        requestTemplateRepository.save(template);
+
         return "redirect:/clients";
     }
 }

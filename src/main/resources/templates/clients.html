@@ -1,100 +1,1590 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <title>DocChase - Clients & Templates</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0 0 20px 0; color: #333; }
-        .top-navbar { background-color: #0d6efd; padding: 14px 20px; margin-bottom: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .nav-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
-        .nav-brand { color: #ffffff; font-size: 20px; font-weight: bold; text-decoration: none; }
-        .nav-links { display: flex; gap: 18px; }
-        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 15px; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: #ffffff; font-weight: 600; }
-        .container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-        h2 { color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-top: 30px; }
-        h2:first-child { margin-top: 0; }
-        .form-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .form-row input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; flex: 1; min-width: 180px; }
-        .btn-add { background-color: #27ae60; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        .btn-add:hover { background-color: #219150; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
-        th, td { padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; }
-        th { background-color: #34495e; color: white; }
-        tr:nth-child(even) { background-color: #f9f9f9; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1E34">
+<title>Clients & Templates | DocChase</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0B1E34;
+    --gold: #D5AD58;
+    --bg: #F5F7FA;
+    --white: #FFFFFF;
+    --text: #192B40;
+    --muted: #7C8998;
+    --border: #E5EAF0;
+    --green: #21865B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+/* Header */
+
+.header {
+    background: var(--navy);
+    color: white;
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span { color: var(--gold); }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-label {
+    font-size: 12px;
+    color: #D4DCE5;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Main content */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 38px auto;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover { background: #193B5B; }
+
+.btn-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-light {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--navy);
+}
+
+.btn-light:hover { border-color: var(--gold); }
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+/* Main panel */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    gap: 30px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 18px 3px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+}
+
+.panel-content { padding: 23px; }
+
+/* Toolbar */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    width: 280px;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-box:focus, .field:focus { border-color: var(--gold); }
+
+/* Clients table */
+
+.table-wrapper { width: 100%; overflow-x: auto; }
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #F8F9FB;
+    color: var(--muted);
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.client-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #F3EBD9;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.client-name { font-weight: 600; color: var(--text); }
+
+.client-email {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #E8F5EE;
+    color: var(--green);
+}
+
+.status.pending {
+    background: #FFF5DF;
+    color: #A97820;
+}
+
+/* Templates */
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.template-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+    transition: .2s;
+}
+
+.template-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.template-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #F5EFDF;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.template-card h3 {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.template-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 38px;
+    overflow-wrap: anywhere;
+}
+
+.template-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.template-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+/* Empty state */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Modal */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 15, 27, .58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 10;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 25px;
+    border-radius: 13px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--muted);
+}
+
+.field-group { margin-bottom: 16px; }
+
+.field-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px;
+    outline: none;
+    font-size: 12px;
+}
+
+textarea.field {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+/* Client Details Modal */
+
+#clientDetailsModal .modal {
+    max-width: 650px;
+}
+
+.detail-value {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px;
+    background: #F8F9FB;
+    color: var(--text);
+    font-size: 12px;
+    min-height: 39px;
+    overflow-wrap: anywhere;
+}
+
+.client-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+}
+
+.request-details-list {
+    display: grid;
+    gap: 12px;
+}
+
+.request-details-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px;
+    background: #F8F9FB;
+}
+
+.request-details-card h3 {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.request-details-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.request-details-card strong {
+    color: var(--text);
+}
+
+.request-status {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #FFF5DF;
+    color: #A97820;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Magic Link */
+
+.magic-link-result {
+    margin-top: 12px;
+    padding: 12px;
+    background: #E8F5EE;
+    border-radius: 8px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.magic-link-result a {
+    display: block;
+    margin-top: 8px;
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.details-loading {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+.details-empty {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 20px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+}
+
+/* Notification */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: white;
+    padding: 13px 19px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+}
+
+.toast.show { display: block; }
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .template-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    body { font-size: 14px; }
+
+    .header {
+        min-height: 60px;
+        padding: 0 15px;
+        gap: 8px;
+    }
+
+    .logo { font-size: 21px; }
+    .header-right { gap: 8px; }
+    .header-label { font-size: 9px; }
+
+    .avatar {
+        width: 33px;
+        height: 33px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+        margin: 20px auto 28px;
+    }
+
+    .breadcrumb {
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .page-heading { margin-bottom: 17px; }
+
+    .page-heading h1 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+        line-height: 1.55;
+        max-width: 340px;
+    }
+
+    .panel { border-radius: 10px; }
+
+    .tabs {
+        gap: 18px;
+        padding: 0 13px;
+        overflow-x: auto;
+    }
+
+    .tab {
+        padding: 15px 2px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .panel-content { padding: 13px; }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .search-box {
+        width: 100%;
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .toolbar .btn {
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    /* Client cards on mobile */
+
+    .table-wrapper { overflow: visible; }
+
+    table {
+        display: block;
+        min-width: 0;
+        width: 100%;
+    }
+
+    thead { display: none; }
+
+    tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 10px;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #FFFFFF;
+    }
+
+    tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 11px;
+    }
+
+    tbody td::before {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .45px;
+        text-transform: uppercase;
+    }
+
+    tbody td:nth-child(1) { grid-column: 1 / -1; }
+    tbody td:nth-child(1)::before { content: "Client"; }
+    tbody td:nth-child(2)::before { content: "Company"; }
+    tbody td:nth-child(3)::before { content: "Status"; }
+    tbody td:nth-child(4)::before { content: "Documents"; }
+    tbody td:nth-child(5)::before { content: "Action"; }
+
+    .client-info { gap: 9px; }
+
+    .client-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .client-name { font-size: 11px; }
+    .client-email { font-size: 9px; overflow-wrap: anywhere; }
+
+    .status {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    .template-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .template-card { padding: 15px; }
+
+    .template-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        margin-bottom: 11px;
+    }
+
+    .template-card h3 { font-size: 12px; }
+
+    .template-card p {
+        font-size: 10px;
+        min-height: 0;
+    }
+
+    .template-meta {
+        font-size: 9px;
+        margin-top: 12px;
+        padding-top: 11px;
+    }
+
+    .template-actions {
+        flex-wrap: wrap;
+        margin-top: 13px;
+    }
+
+    .template-actions .btn { flex: 1; }
+
+    .modal {
+        padding: 19px;
+        max-height: 86vh;
+    }
+
+    .modal-header { margin-bottom: 17px; }
+    .modal-header h2 { font-size: 16px; }
+
+    .field {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .client-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #clientDetailsModal .modal {
+        max-height: 86vh;
+    }
+
+    .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 350px) {
+    .header-label { display: none; }
+
+    .container { width: calc(100% - 22px); }
+
+    .tabs { gap: 13px; }
+
+    tbody tr { padding: 11px; }
+}
+</style>
 </head>
+
 <body>
 
-<nav class="top-navbar">
-    <div class="nav-inner">
-        <a class="nav-brand" href="/dashboard">DocChase</a>
-        <div class="nav-links">
-            <a href="/dashboard">Dashboard</a>
-            <a class="active" href="/clients">Clients & Templates</a>
-            <a href="/review">Review Documents</a>
+<header class="header">
+    <div class="logo">Doc<span>Chase</span></div>
+
+    <div class="header-right">
+        <span class="header-label">Accountant Workspace</span>
+        <div class="avatar">AH</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">Workspace / Clients & Templates</div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Clients & Templates</h1>
+            <p>Manage your clients and organize document request templates.</p>
         </div>
     </div>
-</nav>
 
-<div class="container">
-    <h2>Clients Management</h2>
-    <form class="form-row" method="post" action="/clients/add">
-        <input type="text" name="name" placeholder="Client Name" required>
-        <input type="email" name="email" placeholder="Email Address" required>
-        <input type="tel"
-               name="phone"
-               placeholder="Phone Number (e.g. +96170123456)"
-               inputmode="numeric"
-               pattern="^\+?[0-9]{7,15}$"
-               oninput="this.value = this.value.replace(/[^0-9+]/g, '').replace(/(?!^)\+/g, '')"
-               title="Please enter numbers only (7 to 15 digits, optional + at the start)"
-               required>
-        <button type="submit" class="btn-add">+ Add Client</button>
-    </form>
+    <section class="panel">
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="client : ${clients}">
-                <td th:text="${client.id}"></td>
-                <td th:text="${client.name}"></td>
-                <td th:text="${client.email}"></td>
-                <td th:text="${client.phone}"></td>
-            </tr>
-        </tbody>
-    </table>
+        <div class="tabs">
+            <button type="button" class="tab active"
+                    onclick="switchTab('clients', this)">
+                Clients
+            </button>
 
-    <h2>Request Templates</h2>
-    <form class="form-row" method="post" action="/clients/templates/add">
-        <input type="text" name="title" placeholder="Template Title (e.g. Company Setup)" required>
-        <input type="text" name="docs" placeholder="Required Documents (comma separated)" required>
-        <button type="submit" class="btn-add">+ Add Template</button>
-    </form>
+            <button type="button" class="tab"
+                    onclick="switchTab('templates', this)">
+                Request Templates
+            </button>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Template Title</th>
-                <th>Required Documents</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="tpl : ${templates}">
-                <td th:text="${tpl.id}"></td>
-                <td th:text="${tpl.title}"></td>
-                <td th:text="${tpl.docs}"></td>
-            </tr>
-        </tbody>
-    </table>
+        <!-- Clients Section -->
+
+        <div class="panel-content" id="clientsPanel">
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    class="search-box"
+                    id="clientSearch"
+                    placeholder="Search clients..."
+                    oninput="searchClients()"
+                >
+
+                <button type="button" class="btn btn-primary"
+                        onclick="openModal('clientModal')">
+                    + Add Client
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Documents</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientRows">
+
+                        <tr th:each="client : ${clients}">
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar"
+                                         th:text="${#strings.substring(client.name, 0, 1).toUpperCase()}">
+                                        C
+                                    </div>
+
+                                    <div>
+                                        <div class="client-name"
+                                             th:text="${client.name}">
+                                            Client Name
+                                        </div>
+
+                                        <div class="client-email"
+                                             th:text="${client.email}">
+                                            client@example.com
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td th:text="${client.companyName != null and !#strings.isEmpty(client.companyName) ? client.companyName : '—'}">
+                                Company
+                            </td>
+
+                            <td>
+                                <span class="status active">Registered</span>
+                            </td>
+
+                            <td>—</td>
+
+                            <td>
+                                <button type="button"
+                                        class="btn btn-light btn-small"
+                                        th:attr="data-client-id=${client.id}"
+                                        onclick="openClientDetails(this)">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(clients)}">
+                            <td colspan="5" class="empty-state">
+                                No clients have been added yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+
+        <div class="panel-content" id="templatesPanel" style="display:none">
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    class="search-box"
+                    id="templateSearch"
+                    placeholder="Search templates..."
+                    oninput="searchTemplates()"
+                >
+
+                <button type="button" class="btn btn-primary"
+                        onclick="openModal('templateModal')">
+                    + Create Template
+                </button>
+            </div>
+
+            <div class="template-grid" id="templateGrid">
+
+                <article class="template-card"
+                         th:each="tpl : ${templates}">
+
+                    <div class="template-icon">▤</div>
+
+                    <h3 th:text="${tpl.title}">Template Name</h3>
+
+                    <p th:text="${tpl.docs}">
+                        Required documents
+                    </p>
+
+                    <div class="template-meta">
+                        <span>Required Documents</span>
+                        <span th:text="'ID: ' + ${tpl.id}">ID</span>
+                    </div>
+
+                    <div class="template-actions">
+                        <button type="button"
+                                class="btn btn-light btn-small"
+                                th:attr="data-template-title=${tpl.title},
+                                         data-template-docs=${tpl.docs}"
+                                onclick="openPreviewModal(this)">
+                            Preview
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary btn-small"
+                                th:attr="data-template-id=${tpl.id},
+                                         data-template-title=${tpl.title}"
+                                onclick="openRequestModal(this)">
+                            Use Template
+                        </button>
+                    </div>
+                </article>
+
+                <div class="empty-state"
+                     th:if="${#lists.isEmpty(templates)}">
+                    No request templates have been created yet.
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<!-- Add Client Modal -->
+
+<div class="modal-overlay" id="clientModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Add New Client</h2>
+            <button type="button" class="close"
+                    onclick="closeModal('clientModal')">&times;</button>
+        </div>
+
+        <form id="clientForm"
+              th:action="@{/clients/add}"
+              method="post">
+
+            <div class="field-group">
+                <label for="clientName">Full Name</label>
+                <input class="field"
+                       id="clientName"
+                       name="name"
+                       type="text"
+                       required
+                       placeholder="Enter client name">
+            </div>
+
+            <div class="field-group">
+                <label for="clientEmail">Email Address</label>
+                <input class="field"
+                       id="clientEmail"
+                       name="email"
+                       type="email"
+                       required
+                       placeholder="Enter email address">
+            </div>
+
+            <div class="field-group">
+                <label for="clientPhone">Phone Number</label>
+                <input class="field"
+                       id="clientPhone"
+                       name="phone"
+                       type="tel"
+                       inputmode="numeric"
+                       pattern="^\+?[0-9]{7,15}$"
+                       placeholder="Example: +96170123456"
+                       title="Enter 7 to 15 digits, with an optional + at the beginning">
+            </div>
+
+            <div class="field-group">
+                <label for="clientCompany">Company Name</label>
+                <input class="field"
+                       id="clientCompany"
+                       name="companyName"
+                       type="text"
+                       placeholder="Enter company name">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light"
+                        onclick="closeModal('clientModal')">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Client
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
+
+<!-- Create Template Modal -->
+
+<div class="modal-overlay" id="templateModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Create Request Template</h2>
+            <button type="button" class="close"
+                    onclick="closeModal('templateModal')">&times;</button>
+        </div>
+
+        <form id="templateForm"
+              th:action="@{/clients/templates/add}"
+              method="post">
+
+            <div class="field-group">
+                <label for="templateName">Template Name</label>
+                <input class="field"
+                       id="templateName"
+                       name="title"
+                       type="text"
+                       required
+                       placeholder="Enter template name">
+            </div>
+
+            <div class="field-group">
+                <label for="templateDescription">Required Documents</label>
+                <textarea class="field"
+                          id="templateDescription"
+                          name="docs"
+                          required
+                          placeholder="Enter required documents, separated by commas"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light"
+                        onclick="closeModal('templateModal')">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Template
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Create Request Modal -->
+
+<div class="modal-overlay" id="requestModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Create Document Request</h2>
+            <button type="button" class="close"
+                    onclick="closeModal('requestModal')">&times;</button>
+        </div>
+
+        <form id="requestForm"
+              th:action="@{/requests/create-from-template}"
+              method="post">
+
+            <input type="hidden"
+                   id="selectedTemplateId"
+                   name="templateId">
+
+            <div class="field-group">
+                <label for="selectedTemplateTitle">Selected Template</label>
+                <input class="field"
+                       type="text"
+                       id="selectedTemplateTitle"
+                       readonly>
+            </div>
+
+            <div class="field-group">
+                <label for="selectedClient">Select Client</label>
+
+                <select class="field"
+                        id="selectedClient"
+                        name="clientId"
+                        required>
+
+                    <option value="">Choose a client</option>
+
+                    <option th:each="client : ${clients}"
+                            th:value="${client.id}"
+                            th:text="${client.name + ' - ' + client.email}">
+                        Client
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="requestDueDate">Due Date</label>
+
+                <input class="field"
+                       type="date"
+                       id="requestDueDate"
+                       name="dueDate"
+                       required>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        onclick="closeModal('requestModal')">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create Request
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Template Preview Modal -->
+
+<div class="modal-overlay" id="previewModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Template Preview</h2>
+            <button type="button" class="close"
+                    onclick="closeModal('previewModal')">&times;</button>
+        </div>
+
+        <div class="field-group">
+            <label>Template Name</label>
+            <div class="field" id="previewTemplateTitle"
+                 style="background:#F8F9FB; min-height:40px;"></div>
+        </div>
+
+        <div class="field-group">
+            <label>Required Documents</label>
+            <ul id="previewDocuments"
+                style="padding:12px 12px 12px 30px; border:1px solid var(--border);
+                       border-radius:7px; background:#F8F9FB; color:var(--text);
+                       font-size:12px; line-height:1.9;">
+            </ul>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary"
+                    onclick="closeModal('previewModal')">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Client Details Modal -->
+
+<div class="modal-overlay" id="clientDetailsModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Client Details</h2>
+            <button type="button" class="close"
+                    onclick="closeModal('clientDetailsModal')">&times;</button>
+        </div>
+
+        <div class="client-details-grid">
+
+            <div class="field-group">
+                <label>Full Name</label>
+                <div class="detail-value" id="detailClientName">—</div>
+            </div>
+
+            <div class="field-group">
+                <label>Email Address</label>
+                <div class="detail-value" id="detailClientEmail">—</div>
+            </div>
+
+            <div class="field-group">
+                <label>Phone Number</label>
+                <div class="detail-value" id="detailClientPhone">—</div>
+            </div>
+
+            <div class="field-group">
+                <label>Company Name</label>
+                <div class="detail-value" id="detailClientCompany">—</div>
+            </div>
+
+        </div>
+
+        <div class="field-group">
+            <label>Client Requests</label>
+
+            <div id="detailClientRequests" class="request-details-list">
+                <div class="details-loading">Loading requests...</div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary"
+                    onclick="closeModal('clientDetailsModal')">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function switchTab(tab, button) {
+    document.getElementById('clientsPanel').style.display =
+        tab === 'clients' ? 'block' : 'none';
+
+    document.getElementById('templatesPanel').style.display =
+        tab === 'templates' ? 'block' : 'none';
+
+    document.querySelectorAll('.tab').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+}
+
+/* Open Template Preview Modal */
+
+function openPreviewModal(button) {
+    const templateTitle = button.getAttribute('data-template-title') || '';
+    const templateDocs = button.getAttribute('data-template-docs') || '';
+
+    document.getElementById('previewTemplateTitle').textContent = templateTitle;
+
+    const documentsList = document.getElementById('previewDocuments');
+    documentsList.innerHTML = '';
+
+    const documents = templateDocs
+        .split(/[,\n]+/)
+        .map(documentName => documentName.trim())
+        .filter(documentName => documentName.length > 0);
+
+    if (documents.length === 0) {
+        const item = document.createElement('li');
+        item.textContent = 'No documents listed.';
+        documentsList.appendChild(item);
+    } else {
+        documents.forEach(documentName => {
+            const item = document.createElement('li');
+            item.textContent = documentName;
+            documentsList.appendChild(item);
+        });
+    }
+
+    openModal('previewModal');
+}
+
+/* Open Request Modal with selected template */
+
+function openRequestModal(button) {
+    const templateId = button.getAttribute('data-template-id');
+    const templateTitle = button.getAttribute('data-template-title');
+
+    document.getElementById('selectedTemplateId').value = templateId;
+    document.getElementById('selectedTemplateTitle').value = templateTitle;
+
+    document.getElementById('selectedClient').value = '';
+    document.getElementById('requestDueDate').value = '';
+
+    openModal('requestModal');
+}
+
+/* Open Client Details Modal */
+
+async function openClientDetails(button) {
+    const clientId = button.getAttribute('data-client-id');
+
+    const requestsContainer =
+        document.getElementById('detailClientRequests');
+
+    const detailFields = {
+        name: document.getElementById('detailClientName'),
+        email: document.getElementById('detailClientEmail'),
+        phone: document.getElementById('detailClientPhone'),
+        company: document.getElementById('detailClientCompany')
+    };
+
+    /* Reset old details */
+
+    Object.values(detailFields).forEach(field => {
+        field.textContent = '—';
+    });
+
+    requestsContainer.innerHTML = '';
+
+    const loadingMessage = document.createElement('div');
+    loadingMessage.className = 'details-loading';
+    loadingMessage.textContent = 'Loading client details...';
+    requestsContainer.appendChild(loadingMessage);
+
+    openModal('clientDetailsModal');
+
+    try {
+        const response = await fetch(
+            `/clients/${encodeURIComponent(clientId)}/details`,
+            {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Unable to load client details.');
+        }
+
+        const data = await response.json();
+
+        if (!data.client) {
+            throw new Error('Client information was not found.');
+        }
+
+        const client = data.client;
+
+        detailFields.name.textContent = client.name || '—';
+        detailFields.email.textContent = client.email || '—';
+        detailFields.phone.textContent = client.phone || '—';
+        detailFields.company.textContent = client.companyName || '—';
+
+        /* Display client requests */
+
+        requestsContainer.innerHTML = '';
+
+        const requests = Array.isArray(data.requests)
+            ? data.requests
+            : [];
+
+        if (requests.length === 0) {
+            const emptyMessage = document.createElement('div');
+            emptyMessage.className = 'details-empty';
+            emptyMessage.textContent =
+                'No document requests have been created for this client yet.';
+
+            requestsContainer.appendChild(emptyMessage);
+            return;
+        }
+
+        requests.forEach(request => {
+            const card = document.createElement('div');
+            card.className = 'request-details-card';
+
+            const title = document.createElement('h3');
+            title.textContent = request.title || 'Untitled Request';
+
+            const dueDate = document.createElement('p');
+            dueDate.innerHTML = '<strong>Due Date:</strong> ';
+            dueDate.appendChild(
+                document.createTextNode(request.dueDate || 'Not set')
+            );
+
+            const documents = document.createElement('p');
+            documents.innerHTML = '<strong>Required Documents:</strong> ';
+            documents.appendChild(
+                document.createTextNode(
+                    request.requiredDocuments || 'Not specified'
+                )
+            );
+
+            const status = document.createElement('div');
+            status.className = 'request-status';
+            status.textContent = request.status || 'Unknown';
+
+            /* Send Magic Link Button */
+
+            const sendButton = document.createElement('button');
+            sendButton.type = 'button';
+            sendButton.className = 'btn btn-primary btn-small';
+            sendButton.style.marginTop = '12px';
+            sendButton.textContent = 'Send Magic Link';
+
+            sendButton.addEventListener('click', function() {
+                sendMagicLink(request.id, sendButton, card);
+            });
+
+            card.appendChild(title);
+            card.appendChild(dueDate);
+            card.appendChild(documents);
+            card.appendChild(status);
+            card.appendChild(document.createElement('br'));
+            card.appendChild(sendButton);
+
+            requestsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error('Client details error:', error);
+
+        requestsContainer.innerHTML = '';
+
+        const errorMessage = document.createElement('div');
+        errorMessage.className = 'details-empty';
+        errorMessage.textContent =
+            'Could not load client details. Please try again.';
+
+        requestsContainer.appendChild(errorMessage);
+
+        notify('Could not load client details');
+    }
+}
+
+/* Generate Magic Link */
+
+async function sendMagicLink(requestId, button, card) {
+
+    button.disabled = true;
+    button.textContent = 'Generating Link...';
+
+    try {
+        const response = await fetch(
+            `/api/requests/${encodeURIComponent(requestId)}/magic-link`,
+            {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || 'Could not generate Magic Link'
+            );
+        }
+
+        button.textContent = 'Link Generated';
+
+        const result = document.createElement('div');
+        result.className = 'magic-link-result';
+
+        const message = document.createElement('p');
+        message.textContent =
+            'Magic Link generated successfully.';
+
+        const link = document.createElement('a');
+        link.href = data.link;
+        link.textContent = 'Open Magic Link';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const copyButton = document.createElement('button');
+        copyButton.type = 'button';
+        copyButton.className = 'btn btn-light btn-small';
+        copyButton.style.marginTop = '10px';
+        copyButton.textContent = 'Copy Link';
+
+        copyButton.addEventListener('click', async function() {
+            try {
+                await navigator.clipboard.writeText(data.link);
+                notify('Magic Link copied');
+            } catch (error) {
+                notify('Could not copy link');
+            }
+        });
+
+        result.appendChild(message);
+        result.appendChild(link);
+        result.appendChild(copyButton);
+
+        card.appendChild(result);
+
+        notify('Magic Link generated successfully');
+
+    } catch (error) {
+
+        console.error('Magic Link error:', error);
+
+        button.disabled = false;
+        button.textContent = 'Send Magic Link';
+
+        notify(error.message || 'Could not generate Magic Link');
+    }
+}
+
+/* Set minimum due date to today */
+
+const dueDateInput = document.getElementById('requestDueDate');
+
+if (dueDateInput) {
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split('T')[0];
+
+    dueDateInput.min = localDate;
+}
+
+function notify(message) {
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+/* Search Clients */
+
+function searchClients() {
+    const query = document.getElementById('clientSearch')
+        .value.toLowerCase();
+
+    document.querySelectorAll('#clientRows tr').forEach(row => {
+        if (row.querySelector('.client-name')) {
+            row.style.display = row.textContent.toLowerCase().includes(query)
+                ? ''
+                : 'none';
+        }
+    });
+}
+
+/* Search Templates */
+
+function searchTemplates() {
+    const query = document.getElementById('templateSearch')
+        .value.toLowerCase();
+
+    document.querySelectorAll('.template-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(query)
+            ? ''
+            : 'none';
+    });
+}
+
+/* Close modal when clicking outside */
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            overlay.classList.remove('show');
+        }
+    });
+});
+</script>
+
 </body>
 </html>

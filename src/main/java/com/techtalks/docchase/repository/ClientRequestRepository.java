@@ -1,3 +1,4 @@
+
 package com.techtalks.docchase.repository;
 
 import com.techtalks.docchase.model.ClientRequest;
@@ -15,4 +16,6 @@ public interface ClientRequestRepository extends JpaRepository<ClientRequest, Lo
 
     @Query("select r from ClientRequest r join fetch r.client where r.status <> :status")
     List<ClientRequest> findOpenWithClient(@Param("status") RequestStatus status);
+
+    List<ClientRequest> findByClient_IdOrderByDueDateAsc(Long clientId);
 }

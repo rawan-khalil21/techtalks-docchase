@@ -1,3 +1,4 @@
+
 package com.techtalks.docchase.model;
 
 import jakarta.persistence.*;
@@ -21,12 +22,18 @@ public class ClientRequest {
     private Client client;
 
     private String title;
+
     private LocalDate dueDate;
+
+    @Column(name = "required_documents", length = 2000)
+    private String requiredDocuments;
 
     @Enumerated(EnumType.STRING)
     private RequestStatus status = RequestStatus.PENDING;
 
     private String magicTokenHash;
+
     private LocalDateTime tokenExpiresAt;
+
     private LocalDateTime lastReminderAt;
 }
