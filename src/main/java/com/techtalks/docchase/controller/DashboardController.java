@@ -28,10 +28,14 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard")
-    public String showDashboard(Model model) {
+public String showDashboard(Model model, jakarta.servlet.http.HttpSession session) {
 
-        List<ClientRequest> requests =
-                requestRepository.findOpenWithClient(RequestStatus.COMPLETE);
+    if (session.getAttribute("accountantId") == null) {
+        return "redirect:/login.html";
+    }
+
+    List<ClientRequest> requests =
+            requestRepository.findOpenWithClient(RequestStatus.COMPLETE);
 
         List<ClientRequest> allRequests =
                 requestRepository.findAll();
