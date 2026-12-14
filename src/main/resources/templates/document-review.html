@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -423,6 +424,23 @@ textarea:focus {border-color:var(--gold)}
   font-size:14px;
 }
 
+#pdfPreview {
+  display:none;
+  width:100%;
+  height:600px;
+  border:0;
+  background:white;
+  transform-origin:top center;
+}
+
+#imagePreview {
+  display:none;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+  transform-origin:top center;
+}
+
 @media(max-width:800px) {
   .review-layout {grid-template-columns:1fr}
   .topbar {padding:0 20px}
@@ -501,7 +519,10 @@ textarea:focus {border-color:var(--gold)}
               th:data-status="${file.status}"
               th:data-note="${file.reviewNote != null ? file.reviewNote : ''}"
               th:data-client="${file.client != null ? file.client.name : 'Client'}"
+              th:data-preview-url="@{/review/files/{id}/preview(id=${file.id})}"
+              th:data-request-id="${file.request != null ? file.request.id : ''}"
               onclick="selectFile(this)">
+
         <div class="file-icon">DOC</div>
         <div class="file-details">
           <div class="file-name" th:text="${file.originalName}">Document.pdf</div>
@@ -526,7 +547,20 @@ textarea:focus {border-color:var(--gold)}
       </div>
     </div>
 
-    <div class="preview-area">
+    <div class="preview-area" id="previewArea">
+
+      <iframe id="pdfPreview"
+              title="PDF Document Preview">
+      </iframe>
+
+      <img id="imagePreview"
+           alt="Uploaded document preview">
+
+      <div id="previewMessage"
+           style="display:none; color:#7B8795; text-align:center; padding:40px;">
+        Preview is not available for this file.
+      </div>
+
       <div class="paper" id="paper">
 
         <div class="paper-header">
@@ -569,7 +603,8 @@ textarea:focus {border-color:var(--gold)}
     </div>
 
     <form id="reviewForm" method="post">
-      <input type="hidden" name="requestId" th:if="${request != null}" th:value="${request.id}"/>
+      <input type="hidden" id="requestIdInput" name="requestId"
+             th:value="${files[0].request != null ? files[0].request.id : ''}"/>
 
       <label class="reason-label" for="reason">Rejection / Resubmission Note</label>
       <textarea id="reason" name="reason"
@@ -596,17 +631,52 @@ const paper = document.getElementById("paper");
 const reasonInput = document.getElementById("reason");
 const reviewForm = document.getElementById("reviewForm");
 
+function showPreview(btn) {
+  const type = btn.getAttribute("data-type");
+  const previewUrl = btn.getAttribute("data-preview-url");
+
+  const pdf = document.getElementById("pdfPreview");
+  const image = document.getElementById("imagePreview");
+  const message = document.getElementById("previewMessage");
+
+  paper.style.display = "none";
+  pdf.style.display = "none";
+  image.style.display = "none";
+  message.style.display = "none";
+
+  pdf.src = "";
+  image.src = "";
+
+  zoom = 100;
+  document.getElementById("zoomValue").textContent = "100%";
+  pdf.style.transform = "scale(1)";
+  image.style.transform = "scale(1)";
+
+  if (type === "application/pdf") {
+    pdf.src = previewUrl;
+    pdf.style.display = "block";
+  } else if (type === "image/jpeg") {
+    image.src = previewUrl;
+    image.style.display = "block";
+  } else {
+    message.style.display = "block";
+    message.textContent = "Preview is not available for this file type.";
+  }
+}
+
 function selectFile(btn) {
   document.querySelectorAll(".file-item").forEach(el => el.classList.remove("active"));
   btn.classList.add("active");
 
   currentFileId = btn.getAttribute("data-id");
+
   const name = btn.getAttribute("data-name");
   const type = btn.getAttribute("data-type");
   const size = btn.getAttribute("data-size");
   const status = btn.getAttribute("data-status");
   const note = btn.getAttribute("data-note");
   const client = btn.getAttribute("data-client");
+  const requestId = btn.getAttribute("data-request-id");
 
   document.getElementById("selectedFile").textContent = name;
   document.getElementById("paperTitle").textContent = name;
@@ -615,11 +685,15 @@ function selectFile(btn) {
   document.getElementById("documentId").textContent = "DOC-" + currentFileId;
   document.getElementById("paperSize").textContent = size;
   document.getElementById("paperStatus").textContent = status;
+
   document.getElementById("paperNote").textContent = note
     ? "Reviewer Note: " + note
     : "Document submitted by client and ready for accountant verification.";
 
+  document.getElementById("requestIdInput").value = requestId || "";
   reasonInput.value = note || "";
+
+  showPreview(btn);
 }
 
 function submitAction(action) {
@@ -628,25 +702,59 @@ function submitAction(action) {
     reasonInput.focus();
     return;
   }
+
   reviewForm.action = "/review/files/" + currentFileId + "/" + action;
   reviewForm.submit();
 }
 
+function applyZoom() {
+  const scale = zoom / 100;
+  const pdf = document.getElementById("pdfPreview");
+  const image = document.getElementById("imagePreview");
+
+  pdf.style.transform = `scale(${scale})`;
+  image.style.transform = `scale(${scale})`;
+
+  document.getElementById("zoomValue").textContent = zoom + "%";
+}
+
 document.getElementById("zoomIn")?.addEventListener("click", () => {
   zoom = Math.min(zoom + 10, 140);
-  paper.style.transform = `scale(${zoom / 100})`;
-  document.getElementById("zoomValue").textContent = zoom + "%";
+  applyZoom();
 });
 
 document.getElementById("zoomOut")?.addEventListener("click", () => {
   zoom = Math.max(zoom - 10, 70);
-  paper.style.transform = `scale(${zoom / 100})`;
-  document.getElementById("zoomValue").textContent = zoom + "%";
+  applyZoom();
 });
 
 document.getElementById("printBtn")?.addEventListener("click", () => {
-  window.print();
+  const pdf = document.getElementById("pdfPreview");
+  const image = document.getElementById("imagePreview");
+
+  if (pdf.style.display !== "none" && pdf.src) {
+    pdf.contentWindow.print();
+  } else if (image.style.display !== "none" && image.src) {
+    const printWindow = window.open("", "_blank");
+
+    if (printWindow) {
+      printWindow.document.write(
+        `<html><body style="margin:0;text-align:center">
+          <img src="${image.src}" style="max-width:100%">
+        </body></html>`
+      );
+
+      printWindow.document.close();
+      printWindow.onload = () => printWindow.print();
+    }
+  }
 });
+
+// Automatically preview the first uploaded file
+const firstFile = document.querySelector(".file-item");
+if (firstFile) {
+  showPreview(firstFile);
+}
 </script>
 
 </body>
