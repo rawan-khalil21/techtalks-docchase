@@ -5,7 +5,7 @@
 DocChase streamlines document collection between accountants and clients by replacing endless email threads with secure, single-click Magic Links and a centralized review dashboard.
 
 ## 👥 Team
-* **Rawan**
+* **Rawan**-Team lead
 * **Wisal**
 * **Jana**
 
