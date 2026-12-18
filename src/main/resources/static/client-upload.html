@@ -194,9 +194,6 @@ let request = null;
 let uploadedFiles = [];
 let requirements = [];
 
-// Files uploaded from each document card during this page session
-const filesByRequirement = {};
-
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -220,6 +217,22 @@ function showMessage(message, success = false) {
   box.textContent = message;
   box.className = success ? "notice success-notice" : "notice";
   box.hidden = false;
+}
+
+// Read document names from the request instead of using hardcoded requirements.
+function parseRequirements(value) {
+  if (Array.isArray(value)) {
+    return value.map(item => String(item).trim()).filter(Boolean);
+  }
+
+  if (typeof value !== "string" || !value.trim()) {
+    return [];
+  }
+
+  return value
+    .split(/[\n,;|]+/)
+    .map(item => item.trim())
+    .filter(Boolean);
 }
 
 async function loadRequest() {
@@ -253,17 +266,12 @@ async function loadRequest() {
     $("due").textContent =
       "Due " + (request.dueDate || "Not specified");
 
-    // Keep the three original documents and add ID Copy as the fourth.
-    requirements = [
-      "Bank Statements",
-      "Sale Invoices",
-      "Expenses Receipts",
-      "ID Copy"
-    ];
+    requirements = parseRequirements(request.requiredDocuments);
 
-    requirements.forEach((doc, index) => {
-      filesByRequirement[index] = [];
-    });
+    if (requirements.length === 0) {
+      showMessage("No required documents were found for this request. Please contact your accountant.");
+      return;
+    }
 
     await loadUploadedFiles();
     renderRequirements();
@@ -308,7 +316,15 @@ function renderRequirements() {
       el("p", "hint", "Upload a PDF or JPG file for this document.")
     );
 
-    const tag = el("span", "tag", "Required");
+    const existingFiles = uploadedFiles.filter(
+      file => file.documentType === doc
+    );
+
+    const tag = el(
+      "span",
+      "tag",
+      existingFiles.length ? "Uploaded" : "Required"
+    );
     tag.id = "requirement-tag-" + index;
 
     head.append(left, tag);
@@ -354,7 +370,11 @@ function renderRequirementFiles(index) {
 
   box.textContent = "";
 
-  const files = filesByRequirement[index] || [];
+  const documentName = requirements[index];
+
+  const files = uploadedFiles.filter(
+    file => file.documentType === documentName
+  );
 
   files.forEach(file => {
     const row = el("div", "file");
@@ -374,10 +394,10 @@ function renderRequirementFiles(index) {
 
   const tag = $("requirement-tag-" + index);
 
-  if (tag && files.length > 0) {
-    tag.textContent = "Uploaded";
-    tag.style.background = "var(--ok-bg)";
-    tag.style.color = "var(--ok)";
+  if (tag) {
+    tag.textContent = files.length ? "Uploaded" : "Required";
+    tag.style.background = files.length ? "var(--ok-bg)" : "";
+    tag.style.color = files.length ? "var(--ok)" : "";
   }
 }
 
@@ -415,6 +435,7 @@ async function uploadFile(file, index, card, err, input) {
 
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("documentType", requirements[index]);
 
   try {
     const response = await fetch(
@@ -436,15 +457,9 @@ async function uploadFile(file, index, card, err, input) {
       throw new Error(data.error || "File upload failed");
     }
 
-    filesByRequirement[index].push({
-      id: data.id,
-      name: data.name || file.name,
-      size: file.size
-    });
+    await loadUploadedFiles();
 
     renderRequirementFiles(index);
-
-    await loadUploadedFiles();
 
     showMessage("File uploaded and saved successfully.", true);
 
@@ -481,7 +496,9 @@ function renderUploadedFiles() {
     const info = el("div", "info");
     info.append(
       el("div", "name", file.name),
-      el("div", "size", fmt(file.size))
+      el("div", "size",
+        (file.documentType || "Document") + " · " + fmt(file.size)
+      )
     );
 
     const download = el("a", "", "Download");

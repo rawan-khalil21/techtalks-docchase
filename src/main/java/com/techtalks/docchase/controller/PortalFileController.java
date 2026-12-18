@@ -31,15 +31,20 @@ public class PortalFileController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> upload(@PathVariable String token,
-                                    @RequestParam("file") MultipartFile file) throws IOException {
+                                    @RequestParam("file") MultipartFile file,
+                                    @RequestParam("documentType") String documentType) throws IOException {
         Optional<ClientRequest> request = magicLinkService.validate(token);
         if (request.isEmpty()) {
             return invalidLink();
         }
         try {
-            FileItem saved = storageService.store(request.get(), file);
+            FileItem saved = storageService.store(request.get(), file, documentType);
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(Map.of("id", saved.getId(), "name", saved.getOriginalName()));
+                    .body(Map.of(
+                            "id", saved.getId(),
+                            "name", saved.getOriginalName(),
+                            "documentType", saved.getDocumentType()
+                    ));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
@@ -56,6 +61,7 @@ public class PortalFileController {
                 .map(f -> Map.<String, Object>of(
                         "id", f.getId(),
                         "name", f.getOriginalName(),
+                        "documentType", f.getDocumentType() == null ? "" : f.getDocumentType(),
                         "type", f.getContentType(),
                         "size", f.getSizeBytes()))
                 .toList();

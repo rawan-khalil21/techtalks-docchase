@@ -1,3 +1,4 @@
+
 package com.techtalks.docchase.model;
 
 import jakarta.persistence.*;
@@ -23,6 +24,10 @@ public class FileItem {
     private Client client;
 
     private String originalName;
+
+    @Column(name = "document_type", length = 200)
+    private String documentType;
+
     private String storedName;
     private String contentType;
     private Integer sizeBytes;

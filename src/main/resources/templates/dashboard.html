@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -186,19 +187,6 @@ button, input {
     background: #C69C43;
 }
 
-/* NOTIFICATIONS */
-.notification {
-    width: 39px;
-    height: 39px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: white;
-    color: var(--navy);
-    position: relative;
-}
-
 /* PROFILE DROPDOWN */
 .profile-dropdown {
     position: relative;
@@ -255,7 +243,7 @@ button, input {
     position: absolute;
     top: calc(100% + 13px);
     right: 0;
-    width: 220px;
+    width: 170px;
     background: white;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -290,12 +278,6 @@ button, input {
 .profile-menu a:hover {
     background: #F5F7FA;
     color: var(--navy);
-}
-
-.profile-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 6px 0;
 }
 
 .profile-menu a.logout-link,
@@ -799,11 +781,6 @@ td {
         font-size: 10px;
     }
 
-    .notification {
-        width: 35px;
-        height: 35px;
-    }
-
     .avatar {
         width: 35px;
         height: 35px;
@@ -870,10 +847,6 @@ td {
                     <i class="fa-solid fa-plus"></i> New Document Request
                 </a>
 
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-
                 <div class="profile-dropdown" id="profileDropdown">
 
                     <button class="profile-btn"
@@ -892,18 +865,6 @@ td {
                     </button>
 
                     <div class="profile-menu" id="profileMenu">
-
-                        <a href="#" onclick="return false;">
-                            <i class="fa-regular fa-user"></i>
-                            My Profile
-                        </a>
-
-                        <a href="#" onclick="return false;">
-                            <i class="fa-solid fa-gear"></i>
-                            Account Settings
-                        </a>
-
-                        <div class="profile-divider"></div>
 
                         <a href="#" class="logout-link" onclick="logout(event)">
                             <i class="fa-solid fa-right-from-bracket"></i>

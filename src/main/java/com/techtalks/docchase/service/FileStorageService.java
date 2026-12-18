@@ -1,3 +1,4 @@
+
 package com.techtalks.docchase.service;
 
 import com.techtalks.docchase.model.ClientRequest;
@@ -31,7 +32,7 @@ public class FileStorageService {
         this.fileRepository = fileRepository;
     }
 
-    public FileItem store(ClientRequest request, MultipartFile file) throws IOException {
+    public FileItem store(ClientRequest request, MultipartFile file, String documentType) throws IOException {
         if (file.isEmpty()) {
             throw new IllegalArgumentException("The file is empty");
         }
@@ -63,6 +64,7 @@ public class FileStorageService {
         item.setRequest(request);
         item.setClient(request.getClient());
         item.setOriginalName(cleanName(file.getOriginalFilename()));
+        item.setDocumentType(documentType);
         item.setStoredName(storedName);
         item.setContentType(type);
         item.setSizeBytes((int) file.getSize());

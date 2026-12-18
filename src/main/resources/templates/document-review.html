@@ -155,6 +155,140 @@ h1 {
   margin:0 0 17px;
 }
 
+/* Required Documents */
+.requirements-panel {
+  margin-bottom:22px;
+}
+
+.requirement-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.requirement-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 15px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#fff;
+}
+
+.requirement-name {
+  color:var(--navy);
+  font-size:12px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.requirement-status {
+  font-size:10px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+.requirement-missing {
+  color:var(--red);
+  background:#FCECEC;
+}
+
+.requirement-pending {
+  color:var(--orange);
+  background:#FFF4DD;
+}
+
+.requirement-complete {
+  color:var(--green);
+  background:#E8F6EF;
+}
+
+.requirements-complete {
+  color:var(--green);
+  background:#E8F6EF;
+  border:1px solid #CDEBDC;
+  border-radius:9px;
+  padding:15px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* Request List */
+.request-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+
+.request-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:21px;
+  box-shadow:0 3px 12px rgba(11,30,52,.035);
+  transition:.2s;
+}
+
+.request-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.request-card h3 {
+  color:var(--navy);
+  font-size:16px;
+  margin:0 0 9px;
+  overflow-wrap:anywhere;
+}
+
+.request-client {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:17px;
+}
+
+.request-meta {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+.request-meta strong {
+  color:var(--text);
+}
+
+.request-card-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+}
+
+.view-request {
+  color:var(--navy);
+  background:#FFF8E9;
+  border:1px solid #F0E0BC;
+  border-radius:7px;
+  padding:9px 13px;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:700;
+}
+
+.view-request:hover {
+  background:var(--gold);
+  color:var(--navy);
+}
+
 .review-layout {
   display:grid;
   grid-template-columns:350px minmax(0,1fr);
@@ -323,6 +457,7 @@ h1 {
   color:var(--navy);
   font-size:20px;
   margin:25px 0 6px;
+  overflow-wrap:anywhere;
 }
 
 .paper-subtitle {
@@ -349,6 +484,7 @@ h1 {
   color:var(--navy);
   font-size:11px;
   font-weight:600;
+  overflow-wrap:anywhere;
 }
 
 .paper-note {
@@ -448,6 +584,13 @@ textarea:focus {border-color:var(--gold)}
   .client-card {align-items:flex-start;flex-direction:column}
 }
 
+@media(max-width:480px) {
+  .requirement-item {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
 @media print {
   body * {visibility:hidden}
   .paper,.paper * {visibility:visible}
@@ -481,146 +624,376 @@ textarea:focus {border-color:var(--gold)}
 <section class="page-heading">
   <div>
     <h1>Document Review</h1>
-    <p class="subtitle">Review, accept, reject, or request resubmission of client documents.</p>
+    <p class="subtitle"
+       th:text="${request == null ? 'Select a request to review its uploaded documents.' : 'Review, accept, reject, or request resubmission of client documents.'}">
+      Review client documents.
+    </p>
   </div>
+
   <span class="status" id="overallStatus"
-        th:text="${request != null ? '● Request Status: ' + request.status : '● Pending Review'}">● Pending Review</span>
+        th:if="${request != null}"
+        th:text="'● Request Status: ' + ${request.status}">
+    ● Pending Review
+  </span>
 </section>
 
-<section class="client-card" th:if="${request != null}">
-  <div class="client-info">
-    <h3>Client Information</h3>
-    <div class="client-meta">
-      <span>Client: <strong th:text="${request.client != null ? request.client.name : 'N/A'}">John Smith</strong></span>
-      <span>Request ID: <strong th:text="'#REQ-' + ${request.id}">#REQ-1024</strong></span>
-    </div>
-  </div>
-  <span class="status" th:text="${#lists.size(files)} + ' Documents'">0 Documents</span>
-</section>
+<!-- ALL REQUESTS VIEW -->
+<section th:if="${request == null}">
 
-<div class="panel empty-state" th:if="${#lists.isEmpty(files)}">
-  No uploaded documents available for review yet.
-</div>
+  <h2 class="section-title">Requests with Uploaded Documents</h2>
 
-<section class="review-layout" th:if="${!#lists.isEmpty(files)}">
+  <div class="request-list" th:if="${!#lists.isEmpty(requests)}">
 
-  <div class="panel">
-    <h2 class="section-title">Uploaded Documents</h2>
+    <article class="request-card" th:each="reviewRequest : ${requests}">
 
-    <div class="file-list" id="fileList">
-      <button type="button"
-              th:each="file, stat : ${files}"
-              class="file-item"
-              th:classappend="${stat.index == 0} ? ' active'"
-              th:data-id="${file.id}"
-              th:data-name="${file.originalName}"
-              th:data-type="${file.contentType != null ? file.contentType : 'FILE'}"
-              th:data-size="${file.sizeBytes != null ? file.sizeBytes + ' Bytes' : 'N/A'}"
-              th:data-status="${file.status}"
-              th:data-note="${file.reviewNote != null ? file.reviewNote : ''}"
-              th:data-client="${file.client != null ? file.client.name : 'Client'}"
-              th:data-preview-url="@{/review/files/{id}/preview(id=${file.id})}"
-              th:data-request-id="${file.request != null ? file.request.id : ''}"
-              onclick="selectFile(this)">
+      <h3 th:text="${reviewRequest.title != null ? reviewRequest.title : 'Document Request'}">
+        Document Request
+      </h3>
 
-        <div class="file-icon">DOC</div>
-        <div class="file-details">
-          <div class="file-name" th:text="${file.originalName}">Document.pdf</div>
-          <div class="file-size" th:text="${file.sizeBytes != null ? file.sizeBytes + ' Bytes' : 'Uploaded File'}">2.4 MB</div>
-        </div>
-        <span th:class="${file.status.name().toLowerCase()}" th:text="${file.status}">PENDING</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2 class="section-title">Document Preview</h2>
-
-    <div class="preview-toolbar">
-      <div class="preview-label" id="selectedFile" th:text="${files[0].originalName}">Document.pdf</div>
-
-      <div class="toolbar-actions">
-        <button type="button" class="tool-btn" id="zoomOut" title="Zoom out">−</button>
-        <span class="zoom-value" id="zoomValue">100%</span>
-        <button type="button" class="tool-btn" id="zoomIn" title="Zoom in">+</button>
-        <button type="button" class="tool-btn" id="printBtn" title="Print document">⎙</button>
-      </div>
-    </div>
-
-    <div class="preview-area" id="previewArea">
-
-      <iframe id="pdfPreview"
-              title="PDF Document Preview">
-      </iframe>
-
-      <img id="imagePreview"
-           alt="Uploaded document preview">
-
-      <div id="previewMessage"
-           style="display:none; color:#7B8795; text-align:center; padding:40px;">
-        Preview is not available for this file.
+      <div class="request-client">
+        Client:
+        <strong th:text="${reviewRequest.client != null ? reviewRequest.client.name : 'N/A'}">
+          Client Name
+        </strong>
       </div>
 
-      <div class="paper" id="paper">
-
-        <div class="paper-header">
-          <div class="paper-logo">Doc<span>Chase</span></div>
-          <div class="paper-type">DOCUMENT COPY</div>
+      <div class="request-meta">
+        <div>
+          Request ID:
+          <strong th:text="'#REQ-' + ${reviewRequest.id}">#REQ-1</strong>
         </div>
 
-        <h2 id="paperTitle" th:text="${files[0].originalName}">Document</h2>
-        <p class="paper-subtitle" id="paperSubtitle" th:text="${files[0].contentType != null ? files[0].contentType : 'Client Submission'}">PDF File</p>
-
-        <div class="document-info">
-          <div>
-            <div class="info-label">Client Name</div>
-            <div class="info-value" id="paperClient" th:text="${files[0].client != null ? files[0].client.name : 'N/A'}">John Smith</div>
-          </div>
-          <div>
-            <div class="info-label">Document ID</div>
-            <div class="info-value" id="documentId" th:text="'DOC-' + ${files[0].id}">DOC-1</div>
-          </div>
-          <div>
-            <div class="info-label">File Size</div>
-            <div class="info-value" id="paperSize" th:text="${files[0].sizeBytes != null ? files[0].sizeBytes + ' Bytes' : 'N/A'}">0 Bytes</div>
-          </div>
-          <div>
-            <div class="info-label">Review Status</div>
-            <div class="info-value" id="paperStatus" th:text="${files[0].status}">PENDING</div>
-          </div>
+        <div>
+          Due Date:
+          <strong th:text="${reviewRequest.dueDate != null ? reviewRequest.dueDate : 'Not specified'}">
+            Not specified
+          </strong>
         </div>
 
-        <div class="paper-note" id="paperNote"
-             th:text="${files[0].reviewNote != null && !files[0].reviewNote.isEmpty() ? 'Reviewer Note: ' + files[0].reviewNote : 'Document submitted by client and ready for accountant verification.'}">
-          Document submitted by client and ready for accountant verification.
+        <div>
+          Status:
+          <strong th:text="${reviewRequest.status}">PENDING</strong>
         </div>
-
-        <div class="paper-footer">
-          DocChase · Confidential Document
-        </div>
-
       </div>
-    </div>
 
-    <form id="reviewForm" method="post">
-      <input type="hidden" id="requestIdInput" name="requestId"
-             th:value="${files[0].request != null ? files[0].request.id : ''}"/>
+      <div class="request-card-footer">
+        <span class="status" th:text="${reviewRequest.status}">
+          PENDING
+        </span>
 
-      <label class="reason-label" for="reason">Rejection / Resubmission Note</label>
-      <textarea id="reason" name="reason"
-                th:text="${files[0].reviewNote}"
-                placeholder="Explain why this document needs correction or resubmission..."></textarea>
-
-      <div class="actions">
-        <button type="button" class="btn btn-reject" onclick="submitAction('reject')">Reject Document</button>
-        <button type="button" class="btn btn-resubmit" onclick="submitAction('resubmit')">Request Resubmit</button>
-        <button type="button" class="btn btn-accept" onclick="submitAction('accept')">Accept Document</button>
+        <a class="view-request"
+           th:href="@{/review/request/{id}(id=${reviewRequest.id})}">
+          View Documents →
+        </a>
       </div>
-    </form>
+
+    </article>
 
   </div>
 
+  <div class="panel empty-state" th:if="${#lists.isEmpty(requests)}">
+    No requests with uploaded documents are available for review yet.
+  </div>
+
 </section>
+
+<!-- SINGLE REQUEST DETAILS VIEW -->
+<section th:if="${request != null}">
+
+  <a class="back-link" href="/review"
+     style="display:inline-block;margin-bottom:18px;">
+    ← Back to All Requests
+  </a>
+
+  <section class="client-card">
+    <div class="client-info">
+      <h3>Client Information</h3>
+      <div class="client-meta">
+        <span>
+          Client:
+          <strong th:text="${request.client != null ? request.client.name : 'N/A'}">
+            John Smith
+          </strong>
+        </span>
+
+        <span>
+          Request ID:
+          <strong th:text="'#REQ-' + ${request.id}">#REQ-1024</strong>
+        </span>
+
+        <span>
+          Request:
+          <strong th:text="${request.title != null ? request.title : 'Document Request'}">
+            Document Request
+          </strong>
+        </span>
+      </div>
+    </div>
+
+    <span class="status"
+          th:text="${#lists.size(files)} + ' Documents'">
+      0 Documents
+    </span>
+  </section>
+
+  <!-- REQUIRED DOCUMENTS STATUS -->
+  <section class="panel requirements-panel">
+
+    <h2 class="section-title">Required Documents Status</h2>
+
+    <div class="requirements-complete"
+         th:if="${#lists.isEmpty(incompleteDocuments)}">
+      ✓ All required document types have an accepted file.
+    </div>
+
+    <div class="requirement-list"
+         th:if="${!#lists.isEmpty(incompleteDocuments)}">
+
+      <div class="requirement-item"
+           th:each="document : ${incompleteDocuments}">
+
+        <span class="requirement-name"
+              th:text="${document}">
+          Required Document
+        </span>
+
+        <span class="requirement-status requirement-missing">
+          Awaiting Upload or Approval
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="panel empty-state"
+       th:if="${#lists.isEmpty(files)}">
+    No uploaded documents available for this request yet.
+  </div>
+
+  <section class="review-layout"
+           th:if="${!#lists.isEmpty(files)}">
+
+    <div class="panel">
+      <h2 class="section-title">Uploaded Documents</h2>
+
+      <div class="file-list" id="fileList">
+
+        <button type="button"
+                th:each="file, stat : ${files}"
+                class="file-item"
+                th:classappend="${stat.index == 0} ? ' active'"
+                th:data-id="${file.id}"
+                th:data-name="${file.originalName}"
+                th:data-type="${file.contentType != null ? file.contentType : 'FILE'}"
+                th:data-size="${file.sizeBytes != null ? file.sizeBytes + ' Bytes' : 'N/A'}"
+                th:data-status="${file.status}"
+                th:data-note="${file.reviewNote != null ? file.reviewNote : ''}"
+                th:data-client="${file.client != null ? file.client.name : 'Client'}"
+                th:data-document-type="${file.documentType != null ? file.documentType : 'Not specified'}"
+                th:data-request-id="${file.request != null ? file.request.id : ''}"
+                th:data-request-title="${file.request != null && file.request.title != null ? file.request.title : 'Document Request'}"
+                th:data-preview-url="@{/review/files/{id}/preview(id=${file.id})}"
+                onclick="selectFile(this)">
+
+          <div class="file-icon">DOC</div>
+
+          <div class="file-details">
+            <div class="file-name"
+                 th:text="${file.originalName}">
+              Document.pdf
+            </div>
+
+            <div class="file-size"
+                 th:text="${file.documentType != null ? file.documentType : 'Document type not specified'}">
+              Document Type
+            </div>
+          </div>
+
+          <span th:class="${file.status.name().toLowerCase()}"
+                th:text="${file.status}">
+            PENDING
+          </span>
+
+        </button>
+
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">Document Preview</h2>
+
+      <div class="preview-toolbar">
+        <div class="preview-label"
+             id="selectedFile"
+             th:text="${files[0].originalName}">
+          Document.pdf
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="tool-btn" id="zoomOut" title="Zoom out">−</button>
+          <span class="zoom-value" id="zoomValue">100%</span>
+          <button type="button" class="tool-btn" id="zoomIn" title="Zoom in">+</button>
+          <button type="button" class="tool-btn" id="printBtn" title="Print document">⎙</button>
+        </div>
+      </div>
+
+      <div class="preview-area" id="previewArea">
+
+        <iframe id="pdfPreview"
+                title="PDF Document Preview">
+        </iframe>
+
+        <img id="imagePreview"
+             alt="Uploaded document preview">
+
+        <div id="previewMessage"
+             style="display:none; color:#7B8795; text-align:center; padding:40px;">
+          Preview is not available for this file.
+        </div>
+
+        <div class="paper" id="paper">
+
+          <div class="paper-header">
+            <div class="paper-logo">Doc<span>Chase</span></div>
+            <div class="paper-type">DOCUMENT COPY</div>
+          </div>
+
+          <h2 id="paperTitle"
+              th:text="${files[0].originalName}">
+            Document
+          </h2>
+
+          <p class="paper-subtitle"
+             id="paperSubtitle"
+             th:text="${files[0].contentType != null ? files[0].contentType : 'Client Submission'}">
+            PDF File
+          </p>
+
+          <div class="document-info">
+
+            <div>
+              <div class="info-label">Client Name</div>
+              <div class="info-value"
+                   id="paperClient"
+                   th:text="${files[0].client != null ? files[0].client.name : 'N/A'}">
+                John Smith
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">Document ID</div>
+              <div class="info-value"
+                   id="documentId"
+                   th:text="'DOC-' + ${files[0].id}">
+                DOC-1
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">Document Type</div>
+              <div class="info-value"
+                   id="paperDocumentType"
+                   th:text="${files[0].documentType != null ? files[0].documentType : 'Not specified'}">
+                Not specified
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">Request ID</div>
+              <div class="info-value"
+                   id="paperRequestId"
+                   th:text="${files[0].request != null ? '#REQ-' + files[0].request.id : 'N/A'}">
+                #REQ-1
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">Request Title</div>
+              <div class="info-value"
+                   id="paperRequestTitle"
+                   th:text="${files[0].request != null && files[0].request.title != null ? files[0].request.title : 'Document Request'}">
+                Document Request
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">File Size</div>
+              <div class="info-value"
+                   id="paperSize"
+                   th:text="${files[0].sizeBytes != null ? files[0].sizeBytes + ' Bytes' : 'N/A'}">
+                0 Bytes
+              </div>
+            </div>
+
+            <div>
+              <div class="info-label">Review Status</div>
+              <div class="info-value"
+                   id="paperStatus"
+                   th:text="${files[0].status}">
+                PENDING
+              </div>
+            </div>
+
+          </div>
+
+          <div class="paper-note" id="paperNote"
+               th:text="${files[0].reviewNote != null && !files[0].reviewNote.isEmpty() ? 'Reviewer Note: ' + files[0].reviewNote : 'Document submitted by client and ready for accountant verification.'}">
+            Document submitted by client and ready for accountant verification.
+          </div>
+
+          <div class="paper-footer">
+            DocChase · Confidential Document
+          </div>
+
+        </div>
+      </div>
+
+      <form id="reviewForm" method="post">
+
+        <input type="hidden"
+               id="requestIdInput"
+               name="requestId"
+               th:value="${files[0].request != null ? files[0].request.id : ''}"/>
+
+        <label class="reason-label" for="reason">
+          Rejection / Resubmission Note
+        </label>
+
+        <textarea id="reason"
+                  name="reason"
+                  th:text="${files[0].reviewNote}"
+                  placeholder="Explain why this document needs correction or resubmission..."></textarea>
+
+        <div class="actions">
+          <button type="button"
+                  class="btn btn-reject"
+                  onclick="submitAction('reject')">
+            Reject Document
+          </button>
+
+          <button type="button"
+                  class="btn btn-resubmit"
+                  onclick="submitAction('resubmit')">
+            Request Resubmit
+          </button>
+
+          <button type="button"
+                  class="btn btn-accept"
+                  onclick="submitAction('accept')">
+            Accept Document
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</section>
+
 </main>
 
 <script th:inline="javascript">
@@ -655,7 +1028,7 @@ function showPreview(btn) {
   if (type === "application/pdf") {
     pdf.src = previewUrl;
     pdf.style.display = "block";
-  } else if (type === "image/jpeg") {
+  } else if (type === "image/jpeg" || type === "image/jpg") {
     image.src = previewUrl;
     image.style.display = "block";
   } else {
@@ -676,13 +1049,18 @@ function selectFile(btn) {
   const status = btn.getAttribute("data-status");
   const note = btn.getAttribute("data-note");
   const client = btn.getAttribute("data-client");
+  const documentType = btn.getAttribute("data-document-type");
   const requestId = btn.getAttribute("data-request-id");
+  const requestTitle = btn.getAttribute("data-request-title");
 
   document.getElementById("selectedFile").textContent = name;
   document.getElementById("paperTitle").textContent = name;
   document.getElementById("paperSubtitle").textContent = type;
   document.getElementById("paperClient").textContent = client;
   document.getElementById("documentId").textContent = "DOC-" + currentFileId;
+  document.getElementById("paperDocumentType").textContent = documentType || "Not specified";
+  document.getElementById("paperRequestId").textContent = requestId ? "#REQ-" + requestId : "N/A";
+  document.getElementById("paperRequestTitle").textContent = requestTitle || "Document Request";
   document.getElementById("paperSize").textContent = size;
   document.getElementById("paperStatus").textContent = status;
 

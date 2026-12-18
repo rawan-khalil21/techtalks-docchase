@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -358,11 +359,11 @@ input.invalid {
     min-height: 1.1em;
 }
 
-/* REMEMBER & FORGOT PASSWORD */
+/* REMEMBER ME */
 
 .row {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
     margin: .2rem 0 1.5rem;
@@ -385,16 +386,6 @@ input.invalid {
     height: 17px;
     accent-color: var(--navy-800);
     cursor: pointer;
-}
-
-.row a {
-    color: var(--navy-600);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.row a:hover {
-    text-decoration: underline;
 }
 
 /* BUTTON */
@@ -480,12 +471,6 @@ button:focus-visible,
 
     .card {
         padding: 2rem 1.5rem 1.6rem;
-    }
-}
-
-@media (max-width: 380px) {
-    .row {
-        flex-wrap: wrap;
     }
 }
 </style>
@@ -668,10 +653,6 @@ button:focus-visible,
                     <input type="checkbox" id="remember">
                     Remember me
                 </label>
-
-                <a href="#" id="forgotPassword">
-                    Forgot password?
-                </a>
 
             </div>
 
@@ -859,21 +840,6 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
         btn.textContent = "Sign in";
 
     }
-
-});
-
-
-// Forgot password
-
-document.getElementById("forgotPassword").addEventListener("click", (event) => {
-
-    event.preventDefault();
-
-    hideAlert();
-
-    showAlert(
-        "Password recovery will be connected later."
-    );
 
 });
 
